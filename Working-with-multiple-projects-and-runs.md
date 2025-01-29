@@ -12,26 +12,41 @@ ProjectOne/
    config/ 
    data/
    results/  
-   logs/ # Moved from ../FungalPop/logs  
    run.log  
 ProjectTwo/  
    config/  
    data/
    results/  
-   logs/  # Moved from ../FungalPop/logs  
-   run1.log  
+   run.log  
 ```
-The paths specified in the `config/config.yaml` must be relative to your working directory.
 
-To run FungalPop for ProjectOne:
+## 1) Run FungalPop for ProjectOne for the first time:  
+All the paths you specify must be relative to your working directory `FuganlPop/`.  
+The paths in your `config/config.yaml` should look like this:
 ```
-cd FungalPop
+# ------------------Input--------------------------------------------------------------------------
+
+fastqs:
+  directory: "../ProjectOne/data/samples" # Relative path to directory with all FASTQ files.
+  fastq_suffix1: "_1.fq.gz" # Suffix after the sample name of the forward reads file.
+  fastq_suffix2: "_2.fq.gz" # Suffix after the sample name of the reverse reads file.
+
+references: 
+  directory: "../ProjectOne/data/references" # Relative path to directory with reference genomes.
+
+metadata: "../ProjectOne/config/metadata.csv" # Relative path to metadata CSV table.
+chromosomes: "../ProjectOne/config/chromosomes.csv" # Relative path to chromosomes CSV table.
+samples_to_exclude: # Optional: Relative path to list of samples to exclude from analyses.
+```
+
+```
+cd /path/to/FungalPop/
 conda activate snakemake
 snakemake --profile ../ProjectOne/config/default --configfile ../ProjectOne/config/config.yaml &> ../ProjectOne/run1.log
 mv logs/ ../ProjectOne
 ```
 
-To do a second run of ProjectOne, changing the parameters and **overwriting the results of run 1**:
+## 2) Do a second run of ProjectOne, changing the parameters and **overwriting the results of run 1**:
 ```
 scp ../ProjectOne/config/config.yaml ../ProjectOne/config/config_run1.yaml
 # Edit ../ProjectOne/config/config.yaml with the new parameters
@@ -39,7 +54,13 @@ snakemake --profile ../ProjectOne/config/default --configfile ../ProjectOne/conf
 mv logs/ ../ProjectOne
 ```
 
-To do a second run of ProjectOne, changing the parameters and **keeping the results of run 1**:
+## 3) Do a second run of ProjectOne, changing the parameters and **keeping the results of run 1**:  
+This method will take advantage of the Snakemake feature that allows the use of the current files and only updates the ones that need updating according to the new parameters.
+
+```
+```
+## 4) Do a second run of ProjectOne **from the beginning**:
+This method will run everything from the start. You can decide if you want to keep the results of run 1 or not.  
 ```
 ```
 
