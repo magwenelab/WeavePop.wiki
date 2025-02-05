@@ -5,13 +5,17 @@ To use it for multiple projects see [Working with multiple projects and runs](ht
 
 1) Install FungalPop. [Installation](https://github.com/magwenelab/DiversityPipeline/wiki/Installation)
 2) Gather your starting files and put them in `FungalPop/` which will be your working directory.
-3) Edit the workflow configuration `config/config.yaml`.
-4) Edit the execution configuration `config/default/config.yaml`.
+3) Edit the workflow configuration `config/config.yaml`. [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)
+4) Edit the execution configuration `config/default/config.yaml`. [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)
 5) Activate the snakemake environment.
 ```
 conda activate snakemake
 ```
-6) Run.
+6) Run the test dataset. You only need to do this the first time to make sure everything is correctly installed.
+```
+snakemake --profile test/config/default --configfile test/config/config.yaml &> test.log
+```
+7) Run.
 ```
 snakemake --profile config/default &> fungalpop.log
 ```
