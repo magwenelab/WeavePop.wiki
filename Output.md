@@ -1,0 +1,242 @@
+
+Below is a description of each module's output. The paths are relative to the output directory you specified in the config file, which is `results/` by default.  
+If you want to create all the output files you only need to activate the database and the plotting modules. If you don't want to create the database you can activate only the intermediate modules you want.
+The files in bold are the ones that are integrated into the final database.  
+
+
+### Processing of reference genomes
+
+This is a required module but it has two variants. In the config file, you can activate the annotation of the reference genomes by a main reference.
+The files related to repetitive sequences are created only if the CNV calling module is activated.
+
+| Path | Description |
+| :---------------- | ----: |
+| `03.References/{lineage}/{lineage}_repeats.bed` | BED file of regions with repetitive sequences identified by RepeatMasker. Each region is the intersection of different types of repetitive sequences identified. Columns are Accession, Start, End, Types (comma-separated list of types in the region). Positions are 0-Based.
+| `03.References/{lineage}/{lineage}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.|
+| `03.References/{lineage}/{lineage}.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), `lineage`, and `identical_to_main_ref`, ('matches_ref_protein', added by Liftoff if used)	`start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon' added by Liftoff if used).|
+| **`03.References/all_lineages.gff.tsv`** | Concatenation of the previous table of all lineages. Positions are 1-Based. |
+
+<details>
+<summary> Intermediate files </summary> 
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineage after the sample filtering. |
+| `04.Intermediate_files/03.References/{lineage}/intermediate_liftoff/` | See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage) |
+| `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/{lineage}.bed` | BED file of simple repetitive sequences. Positions are 0-Based. |
+| `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)|
+| `04.Intermediate_files/03.References/{lineage}/repeats/02_complex/{lineage}.bed` | BED file of complex repetitive sequences. Positions are 0-Based. |
+| `04.Intermediate_files/03.References/{lineage}/repeats/02_complex/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)|
+| `04.Intermediate_files/03.References/{lineage}/repeats/03_known/{lineage}.bed`| BED file of known repetitive sequences. Positions are 0-Based. |
+| `04.Intermediate_files/03.References/{lineage}/repeats/03_known/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)|
+| `04.Intermediate_files/03.References/{lineage}/repeats/04_unknown/{lineage}.bed` | BED file of unknown repetitive sequences. Positions are 0-Based. |
+| `04.Intermediate_files/03.References/{lineage}/repeats/04_unknown/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)|
+| `04.Intermediate_files/03.References/{lineage}/repeats/db_rmodeler/` | Database created with RepeatModeler's BuildDatabase |
+| `04.Intermediate_files/03.References/{lineage}/repeats/known.fa` | FASTA file of known families of repetitive sequences identified by RepeatModeler |
+| `04.Intermediate_files/03.References/{lineage}/repeats/unknown.fa` | FASTA file of unknown families of repetitive sequences identified by RepeatModeler |
+| `04.Intermediate_files/03.References/{lineage}/{main_reference}.fasta` | Symlink to original FASTA |
+| `04.Intermediate_files/03.References/{lineage}/{main_reference}.fasta.fai` | FASTA index created by Liftoff |
+| `04.Intermediate_files/03.References/{lineage}/{main_reference}.gff` | Symlink to fixed GFF |
+| `04.Intermediate_files/03.References/{lineage}/{main_reference}.gff_db` | DB of GFF created by Liftoff |
+| `04.Intermediate_files/03.References/{lineage}/liftoff.gff` | GFF from Liftoff before polishing |
+| `04.Intermediate_files/03.References/{lineage}/liftoff.gff_polished` | GFF from Liftoff polished |
+| `04.Intermediate_files/03.References/{lineage}/unmapped_features.txt` | List of features not lifted over to the reference genome |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_interg_introns.gff` | `liftoff.gff_polished` plus intergenic regions and introns |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_intergenic.gff` | `liftoff.gff_polished` plus intergenic regions |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff` | `liftoff.gff_polished` plus intergenic regions, introns, and fraction of repetitive sequences |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff.tsv` | Tabular version of the previous file |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta` | Symlink to original FASTA |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.fai` |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.mmi` |
+| `04.Intermediate_files/03.References/agat_config.yaml` | Config file for AGAT |
+| `04.Intermediate_files/03.References/{main_reference}_fixed_description.gff` | GFF with description tag instead of product tag|
+| `04.Intermediate_files/03.References/{main_reference}_fixed_ID.gff` | GFF with fixed IDs |
+| `04.Intermediate_files/03.References/{main_reference}_fixed_locus.gff` | GFF with locus tag added |
+| `04.Intermediate_files/03.References/{main_reference}_fixed.tsv` | Table version of fixed_description GFF |
+| `04.Intermediate_files/03.References/{main_reference}.gff` | Final fixed GFF with new IDs in the shape of `<locus>-<level2 tag and number>-<level3 tag and number>` |
+| `04.Intermediate_files/03.References/{main_reference}.tsv` | TSV version of fixed GFF |
+
+</details>
+
+
+### Snippy
+
+Allways produced.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/snippy/{sample}/snps.bam` | BAM file of alignment between short reads of the sample with the corresponding reference genome. |
+| `01.Samples/snippy/{sample}/snps.consensus.fa` | FASTA file of the reference genome with all variants instantiated. |
+| `01.Samples/snippy/{sample}/snps.vcf` | Called variants in VCF format. Positions are 01-Based.|
+| `01.Samples/snippy/{sample}/*` | Other files from the [Snippy output](https://github.com/tseemann/snippy?tab=readme-ov-file#output-files).|
+
+
+### Depth and quality
+
+Allways produced.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/depth_quality/{sample}/depth_by_chrom_good.tsv` | Depth metrics of good quality mappings. Genome-wide and by chromosome (absolute and normalized). |
+| `01.Samples/depth_quality/{sample}/depth_by_chrom_raw.tsv` | Depth metrics of all mappings. Genome-wide and by chromosome (absolute). |
+| `01.Samples/depth_quality/{sample}/mapping_stats.tsv` | Mapping quality and depth statistics plus quality warning. | 
+| `02.Dataset/depth_quality/mapping_stats.tsv` | Concatenation of `mapping_stats.tsv` files of samples that survived the quality filter. |
+| **`02.Dataset/metadata.csv`** | Metadata table with samples that survived the quality filter. |
+| **`02.Dataset/chromosomes.csv`** | Table of chromosome names with the lineages that survived the quality filter. |
+
+<details>
+<summary> Intermediate files </summary> 
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_distribution.tsv` | Distribution of read depth of good quality mappings and all mappings. |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/snps_good.bam` | Filtered BAM file with good quality mappings. |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/snps_good.bam.bai` | Index of previous file. |
+| `04.Intermediate_files/01.Samples/filtered_samples/{sample}.txt` | Empty file for surviving samples after the quality filter. |
+| `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineages after the sample filtering. |
+| `04.Intermediate_files/02.Dataset/depth_quality/unfiltered_mapping_stats.tsv` | Concatenation of all `mapping_stats.tsv` files, before the quality filter. |
+
+
+</details>
+
+### Annotation
+
+Allways produced.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/annotation/{sample}/annotation.gff` | Standardized GFF file of annotation by Liftoff. Positions are 1-Based. |
+| `01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), and `identical_to_main_ref`, ('matches_ref_protein') `start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon'). |
+| `01.Samples/annotation/{sample}/cds.fa` | Nucleotide sequences of all transcripts of the sample. |
+| `01.Samples/annotation/{sample}/proteins.fa` | Protein sequences of all isoforms of the sample. |
+
+<details>
+<summary> Intermediate files </summary> 
+
+| Path | Description | 
+| :---------------- | ----: |
+| `04.Intermediate_files/01.Samples/annotation/liftoff/{sample}/` |  See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage)|
+| `04.Intermediate_files/01.Samples/annotation/{sample}/intergenic.gff` | Polished GFF annotated by Liftoff with added intergenic regions. |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/interg_introns.gff` | Previous file with added introns. |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of previous file. |
+
+</details>
+
+### Depth and quality of genetic features
+
+This files are produced if you activate this module or the database module.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/depth_quality/{sample}/mapq_depth_by_feature.tsv` | MAPQ and mean depth of each feature. |
+| `01.Samples/depth_quality/{sample}/mapq_depth_by_window.bed` | MAPQ and mean depth of each window. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ, and mean depth. |
+| **`02.Dataset/depth_quality/mapq_depth_by_feature.tsv`** | Concatenation of all `mapq_depth_by_feature.tsv` files. |
+
+
+<details>
+<summary> Intermediate files </summary>
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq.bed` | Mean MAPQ of each position. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ. |
+| `04.Intermediate_files/01.Samples/mosdepth/{sample}/*` |  See [Modepth](https://github.com/brentp/mosdepth) output. The files with the `_good` suffix are created in the CNV module.|
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq_by_window.bed` | Mean MAPQ of each window. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ. |
+
+</details>
+
+### CNV calling
+
+These files are produced if you activate this module, the plotting module, or the database module.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences. Positions are 1-Based.|
+| **`02.Dataset/cnv/cnv_calls.tsv`** | Concatenation of all `cnv_calls.tsv` files.|
+
+<details>
+<summary> Intermediate files </summary>
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_by_windows.tsv` | Mean depth of each window. Positions are 0-Based. Columns are: accession, start, end, mean depth, normalized mean depth, and smoothed normalized mean depth.
+| `04.Intermediate_files/01.Samples/mosdepth/{sample}/*` |  See [Modepth](https://github.com/brentp/mosdepth) output. The files without the `_good` suffix are created in the Depth and quality of genetic features module.|
+
+</details>
+
+### Annotation of SNP effects
+
+These files are produced if you activate this module or the database module.
+
+| Path | Description |
+| :---------------- | ----: |
+| **`02.Dataset/snpeff/effects.tsv`**|Concatenation of the effect tables of all lineages.|
+| **`02.Dataset/snpeff/lofs.tsv`**|Concatenation of the loss of function tables of all lineages.|
+| **`02.Dataset/snpeff/nmds.tsv`**|Concatenation of the nonsense-mediated decay tables of all lineages.|
+| **`02.Dataset/snpeff/presence.tsv`**|Concatenation of the variant presence tables of all lineages.|
+| **`02.Dataset/snpeff/variants.tsv`**|Concatenation of the variant description tables of all lineages. Positions are 1-Based.|
+
+<details>
+<summary> Intermediate files </summary> 
+
+| Path | Description |
+| :---------------- | ----: |
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_effects.tsv`| Table with the effects of the possible variants of the lineage. Identified against the annotation of the reference genome of the lineage. |
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | VCF file with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix of the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_lofs.tsv`|Loss of function output table of SnpEff.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_nmds.tsv`|Nonsense-mediated decay output table of SnpEff.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_presence.tsv`|Table with the variant IDs and the samples they are present in.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.genes.txt`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.html`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.vcf`| Version of the `{lineage}_intersection.vcf` annotated by SnpEff. Positions are 1-Based. |
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_variants.tsv`| Tabular version of the `{lineage}_intersection.vcf`. Positions are 1-Based.|
+|`04.Intermediate_files/03.References/snpeff_data{Species_name}_{lineage}/`| Directory with the annotation database craeted by SnpEff build.|
+|`04.Intermediate_files/03.References/snpeff_data/{lineage}.done`|Empty file.|
+|`04.Intermediate_files/03.References/snpeff_data/snpEff.config`|Config file for SnpEff.|
+|`04.Intermediate_files/03.References/{lineage}/{lineage}.cds.fa` | Nucleotide sequences of all transcripts in reference genome. |
+|`04.Intermediate_files/03.References/{lineage}/{lineage}.prots.fa`| Protein sequences of all isoforms in reference genome. |
+s
+</details>
+
+### Plotting
+
+This files are produced if you activate this module.
+
+| Path | Description |
+| :---------------- | ----: |
+| `01.Samples/plots/{sample}/depth_by_chrom.png` | Plot of depth metrics by chromosome and genome-wide. |
+| `01.Samples/plots/{sample}/depth_by_windows.png` | Plot of normalized depth of windows along each chromosome, with specified genetic features, called CNVs, and repetitive sequences of the corresponding reference. |
+| `01.Samples/plots/{sample}/depth_chrom_distribution.png` | Depth distribution by chromosome plot. |
+| `01.Samples/plots/{sample}/depth_global_distribution.png` | Genome-wide depth distribution plot. |
+| `01.Samples/plots/{sample}/mapq.png` | Plot of MAPQ of windows along each chromosome, with specified genetic features, called CNVs, and repetitive sequences of the corresponding reference. |
+| `02.Dataset/plots/dataset_depth_by_chrom.png` | Normalized mean depth of each chromosome in the samples that survived the quality filter.  |
+| `02.Dataset/plots/dataset_summary.png` | Genome-wide depth and mapping quality metrics of the samples that survived the quality filter.|
+
+<details>
+<summary> Intermediate files </summary> 
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/03.References/loci_to_plot.tsv` | Positions are 1-Based. |
+| `04.Intermediate_files/02.Dataset/depth_quality/depth_by_chrom_good.tsv` | Concatenation of the `depth_by_chrom_good.tsv` files of the samples that survived the quality filter. |
+| `04.Intermediate_files/02.Dataset/depth_quality/depth_by_chrom_raw.tsv` | Concatenation of the `depth_by_chrom_raw.tsv` files of the samples that survived the quality filter. |
+
+</details>
+
+### Database
+
+Activating this module will automatically activate the CNV calling, depth and quality of genetic features, and annotation of SNP effects to integrate all the results into the file `02.Dataset/database.db`. 
+This is an SQL Database created with DuckDB. It contains the tables marked in bold in the description of the output above.  
+DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold it is a unique variable, and when there are more, their combination is unique.
+
+![Database schema](.figs/db_schema.png)
+
+<details>
+<summary> Intermediate files </summary>
+
+| Path | Description |
+| :---------------- | ----: |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file. |
+| **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. |
+
+</details>
