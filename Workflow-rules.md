@@ -2,4 +2,4 @@
 
 Graph of the workflow when the Annotate References and Database modules are activated.  
 
-![Rulegraph](.figs/all.svg)
+![Rulegraph](https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/all.svg)
