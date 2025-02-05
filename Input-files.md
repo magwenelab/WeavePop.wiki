@@ -1,6 +1,4 @@
-### Input files
-
-#### Tables
+### Tables
 
 * `config/metadata.csv`: A comma-separated table with one sample per row. [Example](https://github.com/magwenelab/DiversityPipeline/blob/main/test/config/metadata.csv).  
 Mandatory columns with these exact names:  
@@ -33,7 +31,7 @@ Mandatory columns with these exact names:
 
 * `config/exclude.txt`: If you want to exclude from all analysis some of the samples in your metadata file you can provide a file with a list of sample names to exclude. 
 
-#### Data
+### Data
 
 * FASTQ files (`data/samples/`): Paired-end short-read FASTQ files, one forward and one reverse file for each sample. The names of these files should be the names used in the metadata sample column, followed by an extension specified in the `config/config.yaml`. These files can be gzip compressed. The FASTQ files for all samples should be in the same directory.  
 * Reference genomes:
