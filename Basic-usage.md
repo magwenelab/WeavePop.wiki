@@ -4,7 +4,7 @@ To run it in a SLURM cluster, see [SLURM execution](https://github.com/magwenela
 To use it for multiple projects see [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs).
 
 1) Install FungalPop. [Installation](https://github.com/magwenelab/DiversityPipeline/wiki/Installation)
-2) Gather your starting files and put them in `FungalPop/` which will be your working directory.
+2) Gather your starting files and put them in `FungalPop/` which will be your working directory. [Input files](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)
 3) Edit the workflow configuration `config/config.yaml`. [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)
 4) Edit the execution configuration `config/default/config.yaml`. [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)
 5) Activate the snakemake environment.
