@@ -6,7 +6,7 @@ The database is useful for easily querying the results using FungalPop-Shiny, an
 
 
 <div style="text-align: center;">
-  <img src=".figs/pipeline_diagram.png" alt="Pipeline diagram" />
+  <img src="https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/pipeline_diagram.png" alt="Pipeline diagram" />
 </div>
 
 ### Contents
