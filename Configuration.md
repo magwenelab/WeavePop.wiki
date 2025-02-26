@@ -9,4 +9,4 @@ When editing the config if you are providing a path or character strings use dou
 
 If your config file is in `config/config.yaml` it will be automatically detected when you run snakemake from the `FungalPop/` directory. 
 If you want your config file to have a different path you can specify it in the command line 
-`--configfile ProjectOne/config/config_run1.yaml` or in the execution profile as `configfile: "ProjectOne/config/config_run2.yaml"`
+`--configfile ProjectOne/config/config_run2.yaml` or in the execution profile as `configfile: "ProjectOne/config/config_run2.yaml"`
