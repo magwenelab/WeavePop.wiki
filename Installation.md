@@ -1,3 +1,5 @@
+Requires a **Linux** operating system.
+
 ### 1) Install Conda
 
 Install Mamba or Miniconda following the instructions from their webpage:
