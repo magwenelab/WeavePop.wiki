@@ -12,7 +12,7 @@ The database is useful for easily querying the results using FungalPop-Shiny, an
 ### Contents
 * [Basic usage](https://github.com/magwenelab/DiversityPipeline/wiki/Basic-usage)  
 * [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs)  
-* [SLURM execution](https://github.com/magwenelab/DiversityPipeline/wiki/SLURM-execution)  
+* [Execution profiles](https://github.com/magwenelab/DiversityPipeline/wiki/Execution-profiles)
 * [Installation](https://github.com/magwenelab/DiversityPipeline/wiki/Installation)  
 * [Input files](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)  
 * [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)  
