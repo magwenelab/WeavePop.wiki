@@ -1,3 +1,5 @@
+### FungalPop Wiki
+* [Home](https://github.com/magwenelab/DiversityPipeline/wiki/Home)  
 * [Basic usage](https://github.com/magwenelab/DiversityPipeline/wiki/Basic-usage)  
 * [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs)  
 * [SLURM execution](https://github.com/magwenelab/DiversityPipeline/wiki/SLURM-execution)  
