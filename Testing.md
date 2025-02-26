@@ -1,13 +1,16 @@
 ### Testing
 
-To test the installation of FungalPop, run it with the included test dataset.  
-The only file needed that we didn't provide is the RepBase database. 
-See the Configuration and Input sections below and **run the testing when you have the RepBase database in the file `config/RepBase.fasta`**.
+We included a minimal test dataset in `test/` that you can use to check the installation. 
+
+To test the installation of FungalPop, first **download the RepBase database** (the path must be `/<path-to>/FungalPop/config/RepBase.fasta`, see [Input Wiki](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)) and then **run the following commands**:
 
 ```
+cd /<path-to>/FungalPop/
 conda activate snakemake
-snakemake --profile config/default --configfile test/config/config.yaml &> test/test.log
+snakemake --profile test/config/default
 ```
+If you will test the installation in SLURM use the execution profile `test/config/slurm` instead. 
+The execution profiles already point to the test config file in `test/config/config.yaml`.
 
 #### Warning about RepeatModeler and RepeatMasker
 If you have issues with the steps that run RepeatModeler and RepeatMasker you might need to 
