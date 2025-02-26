@@ -1,3 +1,10 @@
+### Data
+
+* FASTQ files: Paired-end short-read FASTQ files, one forward and one reverse file for each sample. The names of these files should be the names used in the metadata sample column, followed by an extension specified in the `config/config.yaml`. These files can be gzip compressed. The FASTQ files for all samples should be in the same directory (e.g. `data/samples/`) and the path to it specified in the `config/config.yaml`.  
+* Reference genomes:
+  * `data/references/`: If you will use reference genomes with annotations: Provide the FASTA and GFF files for each reference genome. The names of the files must be the ones in the lineage column of the metadata (e.g. `VNI.fasta` and `VNI.gff`). Put all the files in the same directory.   
+  * `data/references/` and `data/main_reference/`: If you want to have a common naming scheme for the genes or don't have an annotation (GFF file) of your reference genomes you can provide one annotated main reference to annotate the reference genomes' assemblies using Liftoff. For this, provide the FASTA and GFF files for the main reference, and put both files in the same directory. And provide only the FASTA file for each reference genome. The names of the files must be the ones in the lineage column of the metadata, e.g. `VNI.fasta`. Put these files in the same directory. 
+
 ### Tables
 
 * `config/metadata.csv`: A comma-separated table with one sample per row. [Example](https://github.com/magwenelab/DiversityPipeline/blob/main/test/config/metadata.csv).  
@@ -29,11 +36,6 @@ Mandatory columns with these exact names:
   * `gene_id`: with the gene IDs (IDs of the reference genome's GFF).  
   * `feature`: name of the feature (locus, pathway, centromere, individual gene name, etc.) the gene belongs to. Max 8 features.    
 
-* `config/exclude.txt`: If you want to exclude from all analysis some of the samples in your metadata file you can provide a file with a list of sample names to exclude. 
+* `config/exclude.txt`: If you want to exclude some of the samples in your metadata file from all analyses, you can provide a file with a list of sample names to exclude. Without a column name.  
 
-### Data
 
-* FASTQ files (`data/samples/`): Paired-end short-read FASTQ files, one forward and one reverse file for each sample. The names of these files should be the names used in the metadata sample column, followed by an extension specified in the `config/config.yaml`. These files can be gzip compressed. The FASTQ files for all samples should be in the same directory.  
-* Reference genomes:
-  * `data/references/`: If you will use reference genomes with annotations: Provide the FASTA and GFF files for each reference genome. The names of the files must be the ones in the lineage column of the metadata (e.g. `VNI.fasta` and `VNI.gff`). Put all the files in the same directory.   
-  * `data/references/` and `data/main_reference/`: If you want to have a common naming scheme for the genes or don't have an annotation (GFF file) of your reference genomes you can provide one annotated main reference to annotate the reference genomes' assemblies using Liftoff. For this, provide the FASTA and GFF files for the main reference, and put both files in the same directory. And provide only the FASTA file for each reference genome. The names of the files must be the ones in the lineage column of the metadata, e.g. `VNI.fasta`. Put these files in the same directory. 
