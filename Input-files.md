@@ -2,10 +2,10 @@
 
 * `config/metadata.csv`: A comma-separated table with one sample per row. [Example](https://github.com/magwenelab/DiversityPipeline/blob/main/test/config/metadata.csv).  
 Mandatory columns with these exact names:  
-  * `sample`: sample ID used in the FASTQ file names (no special characters or spaces)  
-  * `lineage`: lineage or group name that associates the sample with a reference genome (no special characters or spaces)  
+  * `sample`: sample ID used in the FASTQ file names (no special characters or spaces).  
+  * `lineage`: lineage or group name that associates the sample with a reference genome (no special characters or spaces).  
   * `strain`: strain name (a "common name" for each sample, it can be the same as `sample` if you don't have a different one).  
-If the plotting will be activated you need one metadata column to color the samples, specify the name of this column in  `metadata2color` in `config/config.yaml`. More columns with free format are allowed.   
+If the plotting will be activated, you need one metadata column to color the samples. Specify the name of this column in `metadata2color` in `config/config.yaml`. More columns with free format are allowed.   
 
 * `config/chromosomes.csv`: A comma-separated table with one row per chromosome per lineage. [Example](https://github.com/magwenelab/DiversityPipeline/blob/main/test/config/chromosomes.csv).  
 Mandatory columns with these exact names:  
