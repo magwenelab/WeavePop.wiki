@@ -19,3 +19,6 @@ snakemake --profile test/config/default --configfile test/config/config.yaml &> 
 ```
 snakemake --profile config/default &> fungalpop.log
 ```
+
+It is recommended to redirect all the standard output and error to a log file as shown in the example command above.
+If you see an error message, identify which rule failed and check the log file for that rule. The log files are in the `logs/` directory.
