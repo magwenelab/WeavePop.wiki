@@ -5,6 +5,7 @@
 * [Input files](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)  
 * [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)  
 * [Output](https://github.com/magwenelab/DiversityPipeline/wiki/Output)  
+* [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)  
 * [FungalPop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90Shiny)
 * [FungalPop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90CLI)
 * [Workflow rules](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-rules)
