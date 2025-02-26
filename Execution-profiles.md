@@ -1,3 +1,6 @@
+
+To run the workflow, there are some mandatory command-line options and a lot of optional ones. To make sure you are setting the command-line options correctly and to keep track of them, they can be specified in the `config/default/config.yaml` file for local execution or in the `config/slurm/config.yaml` for SLURM execution. 
+
 ## Default execution (local)
 
 
