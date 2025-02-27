@@ -20,6 +20,8 @@ FungalPop/
       run.log  
 ```
 
+You could also have the project directories in the parent directory of `FungalPop/` and modify the relative paths accordingly, **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker). If using the container your project directories **must be inside `FungalPop/`**.
+
 ## Examples
 
 ### Run FungalPop for ProjectOne for the first time:  
@@ -55,7 +57,7 @@ mv logs/ ProjectOne/
 ### Do a second run of ProjectOne, changing the parameters and **overwriting the results of run 1**:
 1) Move the `logs/` directory to the project directory.
 2) Make a copy of the config file and name it differently.  
-a) If you also need to update the execution configuration in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
+a) If you also need to update the execution profile in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
 3) Edit the new config file but **don't change the name of the output directory**.   
 4) Execute the workflow.  
 5) Move `logs/` to the project directory with the name that identifies the run.  
@@ -75,7 +77,7 @@ This method will take advantage of the Snakemake feature that allows the use of 
 
 1) Move the `logs/` directory to the project directory.
 2) Make a copy of the config file and name it differently.  
-a) If you also need to update the execution configuration in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
+a) If you also need to update the execution profile in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
 3) Edit the new config file but **don't change the name of the output directory**.   
 4) Make a copy of the output directory. The copy should be the one with the name corresponding to the first run. And the original one will be updated.   
 5) Execute the workflow.  
@@ -97,7 +99,7 @@ This method will run everything from the start.
 
 1) Move the `logs/` directory to the project directory.
 2) Make a copy of the config file and name it differently.  
-a) If you also need to update the execution configuration in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
+a) If you also need to update the execution profile in `config/default/config.yaml` or `config/slurm/config.yaml` you should also keep a copy of each run, but it should be named `config.yaml` to be recognized by the workflow, so you should rename it after using it for the run.  
 3) Edit the new config file **changing name of the output directory**.    
 4) Execute the workflow.  
 5) Move `logs/` to the project directory with the name that identifies the run.  
@@ -110,4 +112,3 @@ snakemake --profile ProjectOne/config/default --configfile ProjectOne/config/con
 mv logs/ ProjectOne/logs_run2/
 ```
 `ProjectOne/results_run2` will have completely new output, and `ProjectOne/results/` will be unchanged.  
-
