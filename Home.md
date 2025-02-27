@@ -10,6 +10,7 @@ The database is useful for easily querying the results using FungalPop-Shiny, an
 </div>
 
 ### Contents
+* [Home](https://github.com/magwenelab/DiversityPipeline/wiki/Home)  
 * [Basic usage](https://github.com/magwenelab/DiversityPipeline/wiki/Basic-usage)  
 * [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs)  
 * [Execution profiles](https://github.com/magwenelab/DiversityPipeline/wiki/Execution-profiles)
@@ -20,7 +21,7 @@ The database is useful for easily querying the results using FungalPop-Shiny, an
 * [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)  
 * [FungalPop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90Shiny)
 * [FungalPop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90CLI)
-* [Workflow rules](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-rules)
+* [Workflow steps](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-steps)
 
 ### Issues
 Comment on any issue, contribution, or question on the [Issues page](https://github.com/magwenelab/DiversityPipeline/issues)
