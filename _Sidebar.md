@@ -10,4 +10,4 @@
 * [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)  
 * [FungalPop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90Shiny)
 * [FungalPop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90CLI)
-* [Workflow rules](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-rules)
+* [Workflow steps](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-steps)
