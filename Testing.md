@@ -23,6 +23,8 @@ apptainer-args: "--bind $(pwd):$(pwd)"
 ```
 And use the environment `workflow/envs/snakemake-apptainer.yaml` instead of `workflow/envs/snakemake.yaml`.
 
+If using the container your project directory *must be inside `FungalPop/`*. And for the input files you **must not use symlinks that point to files outside of `FungalPop/`**.
+
 Note that the container and the Conda environment use different versions of the software:
 | Software | Conda | Container |
 | :---- |----: | ----: |
