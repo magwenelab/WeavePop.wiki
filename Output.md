@@ -67,7 +67,7 @@ Allways produced.
 | :---------------- | ----: |
 | `01.Samples/snippy/{sample}/snps.bam` | BAM file of alignment between short reads of the sample with the corresponding reference genome. |
 | `01.Samples/snippy/{sample}/snps.consensus.fa` | FASTA file of the reference genome with all variants instantiated. |
-| `01.Samples/snippy/{sample}/snps.vcf` | Called variants in VCF format. Positions are 01-Based.|
+| `01.Samples/snippy/{sample}/snps.vcf` | Called variants in VCF format. Positions are 1-Based.|
 | `01.Samples/snippy/{sample}/*` | Other files from the [Snippy output](https://github.com/tseemann/snippy?tab=readme-ov-file#output-files).|
 
 
