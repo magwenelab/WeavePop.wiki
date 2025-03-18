@@ -13,12 +13,9 @@ conda activate snakemake
 ```
 6) Run the test dataset. You only need to do this the first time to make sure everything is correctly installed. [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)
 ```
-snakemake --profile test/config/default &> test.log
+snakemake --profile test/config/default
 ```
 7) Run.
 ```
-snakemake --profile config/default &> fungalpop.log
+snakemake --profile config/default
 ```
-
-It is recommended to redirect all the standard output and error to a log file as shown in the example command above.
-If you see an error message, identify which rule failed and check the log file for that rule. The log files are in the `FungalPop/logs/` directory.
