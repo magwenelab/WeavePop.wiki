@@ -1,8 +1,6 @@
 ### Testing
 
-We included a minimal test dataset in `test/` that you can use to check the installation. 
-
-To test the installation of FungalPop, first **download the RepBase database** (the path must be `/<path-to>/FungalPop/config/RepBase.fasta`, see [Input Wiki](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)) and then **run the following commands**:
+We included a minimal test dataset in `test/` that you can use to check the installation.  
 
 ```
 cd /<path-to>/FungalPop/
