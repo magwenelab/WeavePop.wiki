@@ -1,12 +1,11 @@
 
-Below is a description of each module's output. The paths are relative to the output directory you specified in the config file, which is `results/` by default.  
+Below is a description of each module's output. The paths are relative to `<project_directory>/results_<run_id>` as specified in the config file. `results/` by default.  
 If you want to create all the output files you only need to activate the database and the plotting modules. If you don't want to create the database you can activate only the intermediate modules you want.
 The files in bold are the ones that are integrated into the final database.  
 
-
 ### Processing of reference genomes
 
-This is a required module but it has two variants. In the config file, you can activate the annotation of the reference genomes by a main reference.
+This is a required module but it has two variants. In the config file, you can activate the annotation of the reference genomes by a main reference. If you activate it, all reference genomes will be annotated.  
 The files related to repetitive sequences are created only if the CNV calling module is activated.
 
 | Path | Description |
