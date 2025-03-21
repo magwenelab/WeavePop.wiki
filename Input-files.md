@@ -1,8 +1,7 @@
 ### Data
 
-* FASTQ files: Paired-end short-read FASTQ files, one forward and one reverse file for each sample. The names of these files should be the names used in the metadata sample column, followed by an extension specified in the `config/config.yaml`. These files can be gzip compressed. The FASTQ files for all samples should be in the same directory (e.g. `data/samples/`) and the path to it specified in the `config/config.yaml`.  
-* Reference genomes:
-  * `data/references/`: If you will use reference genomes with annotations: Provide the FASTA and GFF files for each reference genome. The names of the files must be the ones in the lineage column of the metadata (e.g. `VNI.fasta` and `VNI.gff`). Put all the files in the same directory. If you want to have a common naming scheme for the genes or don't have an annotation (GFF file) of your reference genomes you can provide one annotated main reference to annotate the reference genomes' assemblies using Liftoff. For this, provide the FASTA and GFF files for the main reference. And provide only the FASTA file for each reference genome. The names of the files must be the ones in the lineage column of the metadata, e.g. `VNI.fasta`. Put all of these files in the same directory. If you activate the annotation of the reference genomes, all of them will be annotated.  
+* FASTQ files: Paired-end short-read FASTQ files, one forward and one reverse file for each sample. The names of these files should be the names used in the metadata sample column, followed by an extension specified in the `config/config.yaml`. These files can be gzip compressed. The FASTQ files for all samples should be in the same directory (e.g. `data/samples/`).  
+* Reference genomes: If you will use reference genomes with annotations: Provide the FASTA and GFF files for each reference genome. The names of the files must be the ones in the lineage column of the metadata (e.g. `VNI.fasta` and `VNI.gff`). Put all the files in the same directory (e.g. `data/references/`). If you want to have a common naming scheme for the genes or don't have an annotation (GFF file) of your reference genomes you can provide one annotated main reference to annotate the reference genomes' assemblies using Liftoff. For this, provide the FASTA and GFF files for the main reference. And provide only the FASTA file for each reference genome. Put all of these files in the same directory. If you activate the annotation of the reference genomes, all of them will be annotated.    
 
 ### Tables
 
@@ -19,15 +18,14 @@ Mandatory columns with these exact names:
   * `accession`: Sequence ID of the chromosomes in the FASTA and GFF of the reference of each lineage. Make sure each chromosome ID is not repeated in this file.     
   * `chromosome`: Common name of the chromosome, e.g. chr01, 1, VNI_chr01.  
 
-* `config/RepBase.fasta`: Database of repetitive sequences in FASTA format to use for RepeatMasker. Needed if the CNV, plotting, or database modules are activated.   
-We recommend the [RepBase database](https://www.girinst.org/server/RepBase/). You need to download it, extract the files, and concatenate all in one FASTA file `config/RepBase.fasta`.
+* `config/RepBase_<version>.fasta`: Database of repetitive sequences in FASTA format to use for RepeatMasker. Needed if the CNV, plotting, or database modules are activated.   
+We recommend the [RepBase database](https://www.girinst.org/server/RepBase/). You need to download it, extract the files, and concatenate them all in one FASTA file `config/RepBase_<version>.fasta`.
 ```
-# Update the filename to the latest version and run the following commands
-wget https://www.girinst.org/server/RepBase/protected/RepBase29.01.fasta.tar.gz
-tar -xvzf RepBase29.01.fasta.tar.gz
-cat RepBase29.01.fasta/*.ref > RepBase.fasta
-cat RepBase29.01.fasta/appendix/*.ref >> RepBase.fasta
-rm -rf RepBase29.01.fasta/ RepBase29.01.fasta.tar.gz
+# Download the latest version and run the following:
+tar -xvzf RepBase<version>.fasta.tar.gz
+cat RepBase<version>.fasta/*.ref > RepBase.fasta
+cat RepBase<version>.fasta/appendix/*.ref >> RepBase_<version>.fasta
+rm -rf RepBase<version>.fasta/ RepBase<version>.fasta.tar.gz
 ```
 
 * `config/loci.csv`: If you want genetic features to be plotted in the depth and MAPQ plots, provide a comma-separated table with one row per gene. [Example](https://github.com/magwenelab/DiversityPipeline/blob/main/test/config/loci.csv).  
@@ -36,5 +34,3 @@ Mandatory columns with these exact names:
   * `feature`: name of the feature (locus, pathway, centromere, individual gene name, etc.) the gene belongs to. Max 8 features.    
 
 * `config/exclude.txt`: If you want to exclude some of the samples in your metadata file from all analyses, you can provide a file with a list of sample names to exclude. Without a column name.  
-
-
