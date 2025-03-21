@@ -21,7 +21,7 @@ FungalPop/
           fungalpop.log  
 ```
 
-You could also have the project directories in the parent directory of `FungalPop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker). If using the container your project directories **must be inside `FungalPop/`**.
+You could also have the project directories in the parent directory of `FungalPop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker)). When using the container your project directories **must be inside `FungalPop/`**.
 
 ## Examples
 
