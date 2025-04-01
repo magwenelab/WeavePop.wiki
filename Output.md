@@ -6,7 +6,7 @@ The files in bold are the ones that are integrated into the final database.
 ### Processing of reference genomes
 
 This is a required module but it has two variants. In the config file, you can activate the annotation of the reference genomes by a main reference. If you activate it, all reference genomes will be annotated.  
-The files related to repetitive sequences are created only if the CNV calling module is activated.
+The files related to repetitive sequences are created only if the CNV calling module is active.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -14,13 +14,14 @@ The files related to repetitive sequences are created only if the CNV calling mo
 | `03.References/{lineage}/{lineage}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.|
 | `03.References/{lineage}/{lineage}.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), `lineage`, and `identical_to_main_ref`, ('matches_ref_protein', added by Liftoff if used)	`start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon' added by Liftoff if used).|
 | **`03.References/all_lineages.gff.tsv`** | Concatenation of the previous table of all lineages. Positions are 1-Based. |
+|`03.References/refs_unmapped_features.tsv` | Table with the genes that were not mapped in each reference when Liftoff from main reference was done. Along with the information of the genes, there is one column per reference genome with the value `unmapped` or blank.  |
+
 
 <details>
 <summary> Intermediate files </summary> 
 
 | Path | Description |
 | :---------------- | ----: |
-| `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineage after the sample filtering. |
 | `04.Intermediate_files/03.References/{lineage}/intermediate_liftoff/` | See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage) |
 | `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/{lineage}.bed` | BED file of simple repetitive sequences. Positions are 0-Based. |
 | `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)|
@@ -38,16 +39,21 @@ The files related to repetitive sequences are created only if the CNV calling mo
 | `04.Intermediate_files/03.References/{lineage}/{main_reference}.gff` | Symlink to fixed GFF |
 | `04.Intermediate_files/03.References/{lineage}/{main_reference}.gff_db` | DB of GFF created by Liftoff |
 | `04.Intermediate_files/03.References/{lineage}/liftoff.gff` | GFF from Liftoff before polishing |
-| `04.Intermediate_files/03.References/{lineage}/liftoff.gff_polished` | GFF from Liftoff polished |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_annotated.gff` | GFF from Liftoff, polished |
 | `04.Intermediate_files/03.References/{lineage}/unmapped_features.txt` | List of features not lifted over to the reference genome |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_interg_introns.gff` | `liftoff.gff_polished` plus intergenic regions and introns |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_intergenic.gff` | `liftoff.gff_polished` plus intergenic regions |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff` | `liftoff.gff_polished` plus intergenic regions, introns, and fraction of repetitive sequences |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_interg_introns.gff` | `{lineage}_annotated.gff` plus intergenic regions and introns |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_intergenic.gff` | `{lineage}_annotated.gff` plus intergenic regions |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff` | `{lineage}_annotated.gff` plus intergenic regions, introns, and fraction of repetitive sequences |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff.tsv` | Tabular version of the previous file |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta` | Symlink to original FASTA |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.fai` |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.mmi` |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.cds.fa` | Nucleotide sequences of all transcripts in reference genome. |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.cds.csv` | Tabular version of previous file. |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.fa`| Protein sequences of all isoforms in reference genome. |
+| `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.csv`| Tabular version of previous file. |
 | `04.Intermediate_files/03.References/agat_config.yaml` | Config file for AGAT |
+| `04.Intermediate_files/03.References/fake_repeats.fasta` | Fake database for RepeatMasker. If selected to use a fake database. |
 | `04.Intermediate_files/03.References/{main_reference}_fixed_description.gff` | GFF with description tag instead of product tag|
 | `04.Intermediate_files/03.References/{main_reference}_fixed_ID.gff` | GFF with fixed IDs |
 | `04.Intermediate_files/03.References/{main_reference}_fixed_locus.gff` | GFF with locus tag added |
@@ -60,7 +66,7 @@ The files related to repetitive sequences are created only if the CNV calling mo
 
 ### Snippy
 
-Allways produced.
+Always produced.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -72,14 +78,14 @@ Allways produced.
 
 ### Depth and quality
 
-Allways produced.
+Always produced.
 
 | Path | Description |
 | :---------------- | ----: |
 | `01.Samples/depth_quality/{sample}/depth_by_chrom_good.tsv` | Depth metrics of good quality mappings. Genome-wide and by chromosome (absolute and normalized). |
 | `01.Samples/depth_quality/{sample}/depth_by_chrom_raw.tsv` | Depth metrics of all mappings. Genome-wide and by chromosome (absolute). |
 | `01.Samples/depth_quality/{sample}/mapping_stats.tsv` | Mapping quality and depth statistics plus quality warning. | 
-| `02.Dataset/depth_quality/mapping_stats.tsv` | Concatenation of `mapping_stats.tsv` files of samples that survived the quality filter. |
+| `02.Dataset/depth_quality/mapping_stats.tsv` | Concatenation of `mapping_stats.tsv` files of all samples. |
 | **`02.Dataset/metadata.csv`** | Metadata table with samples that survived the quality filter. |
 | **`02.Dataset/chromosomes.csv`** | Table of chromosome names with the lineages that survived the quality filter. |
 
@@ -93,14 +99,11 @@ Allways produced.
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/snps_good.bam.bai` | Index of previous file. |
 | `04.Intermediate_files/01.Samples/filtered_samples/{sample}.txt` | Empty file for surviving samples after the quality filter. |
 | `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineages after the sample filtering. |
-| `04.Intermediate_files/02.Dataset/depth_quality/unfiltered_mapping_stats.tsv` | Concatenation of all `mapping_stats.tsv` files, before the quality filter. |
-
 
 </details>
 
 ### Annotation
 
-Allways produced.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -118,6 +121,7 @@ Allways produced.
 | `04.Intermediate_files/01.Samples/annotation/{sample}/intergenic.gff` | Polished GFF annotated by Liftoff with added intergenic regions. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/interg_introns.gff` | Previous file with added introns. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of previous file. |
+
 
 </details>
 
@@ -191,8 +195,6 @@ These files are produced if you activate this module or the database module.
 |`04.Intermediate_files/03.References/snpeff_data{Species_name}_{lineage}/`| Directory with the annotation database craeted by SnpEff build.|
 |`04.Intermediate_files/03.References/snpeff_data/{lineage}.done`|Empty file.|
 |`04.Intermediate_files/03.References/snpeff_data/snpEff.config`|Config file for SnpEff.|
-|`04.Intermediate_files/03.References/{lineage}/{lineage}.cds.fa` | Nucleotide sequences of all transcripts in reference genome. |
-|`04.Intermediate_files/03.References/{lineage}/{lineage}.prots.fa`| Protein sequences of all isoforms in reference genome. |
 s
 </details>
 
@@ -238,5 +240,6 @@ DuckDB does not require primary keys to be declared. In the schema below, when t
 | `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file. |
 | **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. |
+| `04.Intermediate_files/03.References/all_refs_sequences.csv` | Concatenation of all CSV files of sequences from all references. |
 
 </details>
