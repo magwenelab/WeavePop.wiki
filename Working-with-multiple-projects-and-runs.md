@@ -100,3 +100,15 @@ This method will run everything from the start.
 2) Execute the workflow.  
 
 `ProjectOne/results_2` will have a completely new output, and `ProjectOne/results_1/` will be unchanged.  
+
+## Step by step execution
+
+To take advantage of the modularity of FungalPop and evaluate the quality of your samples before running all the steps, we recommend the following sequence of steps:
+
+1. Run only the mandatory steps and plotting without filtering: In the `config.yaml`, don't activate any module except for `plotting` and set the `filter` parameter to `False`.   
+2. Check the file `results/02.Dataset/depth_quality/mapping_stats.tsv` to know which samples are flagged and why. You can visualize the quality metrics in the plot `results/02.Dataset/plots/dataset_summary.png`. You can also visualize the distribution of depth of each sample in `results/01.Samples/plots/{sample}/`.     
+3. Adjust the filtering thresholds if needed and set the `filter` parameter to `True`. To keep the plots with all the samples, you can rename the folder `results/02.Dataset/plots/` to `results/02.Dataset/plots_unfiltered/`.  
+4. Activate the desired modules and execute again. If you want to run everything, you just need to activate the Database module.  
+
+
+
