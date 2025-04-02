@@ -159,7 +159,7 @@ These files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
-| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences. Positions are 1-Based.|
+| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences and genes. Positions are 1-Based.|
 | **`02.Dataset/cnv/cnv_calls.tsv`** | Concatenation of all `cnv_calls.tsv` files.|
 
 <details>
