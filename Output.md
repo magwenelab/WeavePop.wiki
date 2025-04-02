@@ -12,10 +12,10 @@ In the config file, you can activate the annotation of the reference genomes by 
 | Path | Description |
 | :---------------- | ----: |
 | `03.References/{lineage}/{lineage}_repeats.bed` | BED file of regions with repetitive sequences identified by RepeatMasker. Each region is the intersection of different types of repetitive sequences identified. Columns are Accession, Start, End, Types (comma-separated list of types in the region). Positions are 0-Based.
-| `03.References/{lineage}/{lineage}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.|
+| `03.References/{lineage}/{lineage}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated, it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.|
 | `03.References/{lineage}/{lineage}.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), `lineage`, and `identical_to_main_ref`, ('matches_ref_protein', added by Liftoff if used)	`start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon' added by Liftoff if used).|
 | **`03.References/all_lineages.gff.tsv`** | Concatenation of the previous table of all lineages. Positions are 1-Based. |
-|`03.References/refs_unmapped_features.tsv` | Table with the genes that were not mapped in each reference when Liftoff from main reference was done. Along with the information of the genes, there is one column per reference genome with the value `unmapped` or blank.  |
+|`03.References/refs_unmapped_features.tsv` | Table with the genes that were not mapped in each reference when Liftoff from the main reference was done. Along with the information of the genes, there is one column per reference genome with the value `unmapped` or blank.  |
 
 
 <details>
@@ -124,16 +124,16 @@ Always produced.
 | `04.Intermediate_files/01.Samples/annotation/{sample}/intergenic.gff` | Polished GFF annotated by Liftoff with added intergenic regions. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/interg_introns.gff` | Previous file with added introns. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of previous file. |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. Generated only if database is produced.  |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file.Generated only if database is produced. |
-| **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. Generated only if database is produced.|
+| `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. Generated only if the database is produced.  |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file.Generated only if the database is produced. |
+| **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. Generated only if the database is produced.|
 
 
 </details>
 
 ### Depth and quality of genetic features
 
-This files are produced if you activate this module or the database module.
+These files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -147,7 +147,7 @@ This files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
-| `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq.bed` | Mean MAPQ of each position. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ. |
+| `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq.bed` | Mean MAPQ of each position. Positions are 0-Based. Columns are: accession, start, end, and mean MAPQ. |
 | `04.Intermediate_files/01.Samples/mosdepth/{sample}/*` |  See [Modepth](https://github.com/brentp/mosdepth) output. The files with the `_good` suffix are created in the CNV module.|
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq_by_window.bed` | Mean MAPQ of each window. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ. |
 
@@ -155,7 +155,7 @@ This files are produced if you activate this module or the database module.
 
 ### CNV calling
 
-These files are produced if you activate this module, or the database module.
+These files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -190,7 +190,7 @@ These files are produced if you activate this module or the database module.
 | Path | Description |
 | :---------------- | ----: |
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_effects.tsv`| Table with the effects of the possible variants of the lineage. Identified against the annotation of the reference genome of the lineage. |
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | VCF file with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix of the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | VCF file with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix showing the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_lofs.tsv`|Loss of function output table of SnpEff.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_nmds.tsv`|Nonsense-mediated decay output table of SnpEff.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_presence.tsv`|Table with the variant IDs and the samples they are present in.|
@@ -206,7 +206,7 @@ These files are produced if you activate this module or the database module.
 
 ### Plotting
 
-This files are produced if you activate this module. The ones with metrics of quality and depth of alignments are produced by default and the ones of depth and mapq along the chormosomes are produced if the CNV module is executed.
+These files are produced if you activate this module. The ones with metrics of quality and depth of alignments are made by default, and the ones of depth and mapq along the chromosomes are produced if the CNV module is executed.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -232,7 +232,7 @@ This files are produced if you activate this module. The ones with metrics of qu
 ### Database
 
 Activating this module will automatically run everything (except for the plots) and join the results (files marked in bold above) into the file `02.Dataset/database.db`. 
-This is an SQL Database created with DuckDB. DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold it is a unique variable, and when there are more, their combination is unique.
+This is an SQL Database created with DuckDB. DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold, it is a unique variable, and when there are more, their combination is unique.
 
 <div style="text-align: center;">
   <img src="https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/db_schema.png" alt="Schema of database" />
