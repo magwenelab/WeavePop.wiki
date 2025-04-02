@@ -1,12 +1,13 @@
 
-Below is a description of each module's output. The paths are relative to `<project_directory>/results_<run_id>` as specified in the config file. `results/` by default.  
-If you want to create all the output files you only need to activate the database and the plotting modules. If you don't want to create the database you can activate only the intermediate modules you want.
+
+Below is a description of each module's output. The paths are relative to `<project_directory>/results_<run_id>` as specified in the config file (`results/` by default).  
+If you want to create all the output files, you only need to activate the database and the plotting modules. If you don't want to create the database, you can activate only the intermediate modules you want.
 The files in bold are the ones that are integrated into the final database.  
 
 ### Processing of reference genomes
 
-This is a required module but it has two variants. In the config file, you can activate the annotation of the reference genomes by a main reference. If you activate it, all reference genomes will be annotated.  
-The files related to repetitive sequences are created only if the CNV calling module is active.
+The files in this module are produced as needed, according to the activation of the subsequent modules.  
+In the config file, you can activate the annotation of the reference genomes by a main reference. If you activate it, all reference genomes will be annotated.    
 
 | Path | Description |
 | :---------------- | ----: |
@@ -52,6 +53,7 @@ The files related to repetitive sequences are created only if the CNV calling mo
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.cds.csv` | Tabular version of previous file. |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.fa`| Protein sequences of all isoforms in reference genome. |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.csv`| Tabular version of previous file. |
+| `04.Intermediate_files/03.References/all_refs_sequences.csv` | Concatenation of all CSV files of sequences from all references. |
 | `04.Intermediate_files/03.References/agat_config.yaml` | Config file for AGAT |
 | `04.Intermediate_files/03.References/fake_repeats.fasta` | Fake database for RepeatMasker. If selected to use a fake database. |
 | `04.Intermediate_files/03.References/{main_reference}_fixed_description.gff` | GFF with description tag instead of product tag|
@@ -60,6 +62,7 @@ The files related to repetitive sequences are created only if the CNV calling mo
 | `04.Intermediate_files/03.References/{main_reference}_fixed.tsv` | Table version of fixed_description GFF |
 | `04.Intermediate_files/03.References/{main_reference}.gff` | Final fixed GFF with new IDs in the shape of `<locus>-<level2 tag and number>-<level3 tag and number>` |
 | `04.Intermediate_files/03.References/{main_reference}.tsv` | TSV version of fixed GFF |
+
 
 </details>
 
@@ -121,6 +124,9 @@ Always produced.
 | `04.Intermediate_files/01.Samples/annotation/{sample}/intergenic.gff` | Polished GFF annotated by Liftoff with added intergenic regions. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/interg_introns.gff` | Previous file with added introns. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of previous file. |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. Generated only if database is produced.  |
+| `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file.Generated only if database is produced. |
+| **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. Generated only if database is produced.|
 
 
 </details>
@@ -149,7 +155,7 @@ This files are produced if you activate this module or the database module.
 
 ### CNV calling
 
-These files are produced if you activate this module, the plotting module, or the database module.
+These files are produced if you activate this module, or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -195,12 +201,12 @@ These files are produced if you activate this module or the database module.
 |`04.Intermediate_files/03.References/snpeff_data{Species_name}_{lineage}/`| Directory with the annotation database craeted by SnpEff build.|
 |`04.Intermediate_files/03.References/snpeff_data/{lineage}.done`|Empty file.|
 |`04.Intermediate_files/03.References/snpeff_data/snpEff.config`|Config file for SnpEff.|
-s
+
 </details>
 
 ### Plotting
 
-This files are produced if you activate this module.
+This files are produced if you activate this module. The ones with metrics of quality and depth of alignments are produced by default and the ones of depth and mapq along the chormosomes are produced if the CNV module is executed.
 
 | Path | Description |
 | :---------------- | ----: |
@@ -225,21 +231,10 @@ This files are produced if you activate this module.
 
 ### Database
 
-Activating this module will automatically activate the CNV calling, depth and quality of genetic features, and annotation of SNP effects to integrate all the results into the file `02.Dataset/database.db`. 
-This is an SQL Database created with DuckDB. It contains the tables marked in bold in the description of the output above.  
-DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold it is a unique variable, and when there are more, their combination is unique.
+Activating this module will automatically run everything (except for the plots) and join the results (files marked in bold above) into the file `02.Dataset/database.db`. 
+This is an SQL Database created with DuckDB. DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold it is a unique variable, and when there are more, their combination is unique.
 
 <div style="text-align: center;">
   <img src="https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/db_schema.png" alt="Schema of database" />
 </div>
-<details>
-<summary> Intermediate files </summary>
 
-| Path | Description |
-| :---------------- | ----: |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file. |
-| **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. |
-| `04.Intermediate_files/03.References/all_refs_sequences.csv` | Concatenation of all CSV files of sequences from all references. |
-
-</details>
