@@ -19,13 +19,13 @@ conda config --set channel_priority strict
 * Option 1: Download this GitHub repository
 
 Use the green button `<> Code` and click `Download ZIP`.  
-Extract the `.zip` file to a directory called `FungalPop/`.
+Extract the `.zip` file to a directory called `WeavePop/`.
 
 * Option 2: Use Snakedeploy (PENDING)
 
 ### 3) Install the Snakemake Conda environment
 
-In a terminal go to the directory `FungalPop/` and run:   
+In a terminal go to the directory `WeavePop/` and run:   
 ```
 mamba env create --file workflow/envs/snakemake.yaml # use conda instead of mamba if you installed Miniconda
 ```

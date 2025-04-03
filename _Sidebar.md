@@ -1,4 +1,4 @@
-### FungalPop Wiki
+### WeavePop Wiki
 * [Home](https://github.com/magwenelab/DiversityPipeline/wiki/Home)  
 * [Basic usage](https://github.com/magwenelab/DiversityPipeline/wiki/Basic-usage)  
 * [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs)  
@@ -8,6 +8,6 @@
 * [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)  
 * [Output](https://github.com/magwenelab/DiversityPipeline/wiki/Output)  
 * [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)  
-* [FungalPop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90Shiny)
-* [FungalPop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/FungalPop%E2%80%90CLI)
+* [WeavePop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/WeavePop%E2%80%90Shiny)
+* [WeavePop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/WeavePop%E2%80%90CLI)
 * [Workflow steps](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-steps)

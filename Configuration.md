@@ -7,6 +7,6 @@ To execute the workflow you need to edit the configuration file located in `conf
 
 When editing the config if you are providing a path or character strings use double quotes and no spaces inside. If you are providing a numerical parameter type only the number, no quotes. To activate a module type `True` without quotes. i.e. `activate: True`. 
 
-If your config file is in `config/config.yaml` it will be automatically detected when you run snakemake from the `FungalPop/` directory. 
+If your config file is in `config/config.yaml` it will be automatically detected when you run snakemake from the `WeavePop/` directory. 
 If you want your config file to have a different path you can specify it in the command line 
 `--configfile ProjectOne/config/config_run2.yaml` or in the execution profile as `configfile: "ProjectOne/config/config_run2.yaml"`

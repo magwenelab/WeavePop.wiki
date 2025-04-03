@@ -3,7 +3,7 @@
 We included a minimal test dataset in `test/` that you can use to check the installation.  
 
 ```
-cd /<path-to>/FungalPop/
+cd /<path-to>/WeavePop/
 conda activate snakemake
 snakemake --profile test/config/default
 ```
@@ -21,7 +21,7 @@ apptainer-args: "--bind $(pwd):$(pwd)"
 ```
 And use the environment `workflow/envs/snakemake-apptainer.yaml` instead of `workflow/envs/snakemake.yaml`.
 
-If using the container your project directory **must be inside `FungalPop/`**. And for the input files you **must not use symlinks that point to files outside of `FungalPop/`**.
+If using the container your project directory **must be inside `WeavePop/`**. And for the input files you **must not use symlinks that point to files outside of `WeavePop/`**.
 
 Note that the container and the Conda environment use different versions of the software:
 | Software | Conda | Container |

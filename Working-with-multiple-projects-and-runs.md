@@ -1,9 +1,9 @@
-FungalPop **must be run from `FungalPop/` as the working directory**.   
+WeavePop **must be run from `WeavePop/` as the working directory**.   
 
 Because of this, we recommend the following file system structure. This will allow you to have multiple projects without multiplication of the installation of the Conda environments managed by Snakemake, but you will **not be able to do multiple runs at the same time**.
 
 ```
-FungalPop/  
+WeavePop/  
    config/ # Copy this to each project's directory and modify it there. You can leave it here as a template.  
    workflow/ # Don't modify this.  
    .snakemake/ # This will be created during the first run and will hold the Conda environment used for all future runs.  
@@ -12,23 +12,23 @@ FungalPop/
       data/
       results/  
       logs/  
-          fungalpop.log  
+          weavepop.log  
    ProjectTwo/  
       config/  
       data/
       results/  
       logs/  
-          fungalpop.log  
+          weavepop.log  
 ```
 
-You could also have the project directories in the parent directory of `FungalPop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker)). When using the container your project directories **must be inside `FungalPop/`**.
+You could also have the project directories in the parent directory of `WeavePop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker)). When using the container your project directories **must be inside `WeavePop/`**.
 
-`fungalpop.log` will have a copy of the `config/default/config.yaml` and `config/config.yaml`, so that you can recreate the complete configuration of a particular run.  
+`weavepop.log` will have a copy of the `config/default/config.yaml` and `config/config.yaml`, so that you can recreate the complete configuration of a particular run.  
 
 ## Examples
 
-### Run FungalPop for ProjectOne for the first time:  
-The `project_directory` path must be relative to `FungalPop/` and the rest of the paths must be relative to the `project_directory` or absolute.
+### Run WeavePop for ProjectOne for the first time:  
+The `project_directory` path must be relative to `WeavePop/` and the rest of the paths must be relative to the `project_directory` or absolute.
 The paths in your `ProjectOne/config/config.yaml` should look like this:  
 Config:
 ```
@@ -36,7 +36,7 @@ Config:
 #   Output (for either workflow)
 # =============================================================================
 
-project_directory: "ProjectOne" # Optional: Path of the project directory, relative to FungalPop/. If empty, the working directory is used.
+project_directory: "ProjectOne" # Optional: Path of the project directory, relative to WeavePop/. If empty, the working directory is used.
 run_id: "1" # Optional: Suffix to append to the 'results/' and 'logs/' directories. 
 
 # =============================================================================
@@ -57,17 +57,17 @@ references_directory: "data/references" # Path of directory with reference genom
 ```
 Steps:  
 ```
-cd /path/to/FungalPop/
+cd /path/to/WeavePop/
 conda activate snakemake
 snakemake --profile ProjectOne/config/default --configfile ProjectOne/config/config.yaml
 ```
 Output:  
 ```
-FungalPop/
+WeavePop/
     ProjectOne/
         results_1/
         logs_1/
-            fungalpop.log
+            weavepop.log
 ````
 
 ### Update the parameters overwriting the results of the first execution:  
@@ -78,9 +78,9 @@ Only the steps affected by the change of parameters will be executed again.
 
 `ProjectOne/results_1` will have the updated results.  
 `ProjectOne/logs_1` will have the updated logs.  
-`ProjectOne/logs_1/fungalpop_1.log` will have a log of the most recent execution.
+`ProjectOne/logs_1/weavepop_1.log` will have a log of the most recent execution.
 
-For reproducibility, you should keep both copies `fungalpop.log` and `fungalpop_1.log` as
+For reproducibility, you should keep both copies `weavepop.log` and `weavepop_1.log` as
 they contain the configuration of each time the workflow is executed. You can rename them for clarity.    
 
 ### Change the parameters keeping the results of the first execution:  
@@ -103,7 +103,7 @@ This method will run everything from the start.
 
 ## Step by step execution
 
-To take advantage of the modularity of FungalPop and evaluate the quality of your samples before running all the steps, we recommend the following sequence of steps:
+To take advantage of the modularity of WeavePop and evaluate the quality of your samples before running all the steps, we recommend the following sequence of steps:
 
 1. Run only the mandatory steps and plotting without filtering: In the `config.yaml`, don't activate any module except for `plotting` and set the `filter` parameter to `False`.   
 2. Check the file `results/02.Dataset/depth_quality/mapping_stats.tsv` to know which samples are flagged and why. You can visualize the quality metrics in the plot `results/02.Dataset/plots/dataset_summary.png`. You can also visualize the distribution of depth of each sample in `results/01.Samples/plots/{sample}/`.     
