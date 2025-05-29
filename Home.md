@@ -12,7 +12,11 @@ The database allows users to easily explore the results using WeavePop-Shiny, an
 
 
 <div style="text-align: center;">
-  <img src="https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/pipeline_diagram.png" alt="Pipeline diagram" />
+  <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/pipeline_diagram.png" alt="Pipeline diagram" />
+</div>
+
+<div style="text-align: center;">
+  <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/cnv_calling_diagram.png" alt="CNV calling diagram" />
 </div>
 
 ### Contents
