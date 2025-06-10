@@ -161,7 +161,7 @@ These files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
-| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences and genes. Positions are 1-Based.|
+| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences and genes. Columns are `accession`, `start`, `end`, `cnv` (deletion or duplication), `region_size`, `depth` (median of the mean depth of the windows in the CNV region), `norm_depth` (median of the normalized mean depth of the windows in the CNV region), `smooth_depth` (median of smooth normalized mean depth of the windows in the CNV region), `repeat_fraction` (overlap_bp/region_size), `overlap_bp` (sum of basepairs of all windows in the region that overlap with repetitive sequences), `feature_id` (comma separated list of `gene_id`s that overlap with the region totally or partially) Positions are 1-Based.|
 | `01.Samples/cnv/{sample}/cnv_chromosomes.tsv` | Summary metrics per chromosome of the features described in the previous table.|
 | **`02.Dataset/cnv/cnv_calls.tsv`** | Concatenation of all `cnv_calls.tsv` files.|
 | **`02.Dataset/cnv/cnv_chromosomes.tsv`** | Concatenation of all `cnv_chromosomes.tsv` files.|
