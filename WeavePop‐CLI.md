@@ -18,38 +18,33 @@ mamba env create --file query_database/shiny.yaml
 conda activate shiny
 ```
 
-To know the options and available filters of each command run:  
+To know the options and available filters of each command, run:  
 ```
-python WeavePop_cli.py <command> --help
+python weavepop_cli.py <command> --help
 ```
 
 Examples:  
 1) Get the DNA sequence of one gene of one strain:
 ```
-python WeavePop_cli.py sequences --db ../database.db --gene_id CNAG_00001 --strain NRH5076
+python weavepop_cli.py sequences --db ../database.db --gene_id CNAG_00001 --strain strainA
 ```
 ```
->NRH5076|CNAG_00001-mR1 sample=SRS8318901 gene_id=CNAG_00001 gene_name=None chromosome=13 accession=chr13_Ftc555-1
+>strainA|CNAG_00001-mR1 sample=sample1 gene_id=CNAG_00001 gene_name=None chromosome=1 accession=chr01_Ftc555-1
 ATGGTGAGAGGGGTGGGCAAGATGGAAAGGAAAGGCTGGCGATGGAGAATATAGGGTGTG
-GATGGAGAGGAGTTTGCGGATGGCTCATTTTCAATGTTCACCCTCGACTGCATCCGACTC
-GACTGCATCCCACGCCGCATGCCCCATTCGAATTCGCTTTCCTCACTAGCGACTCTACAC
-TCGACACTCGGCTATCCCTCAACGCCCGACGCATTTGCTCGGTTACTCCTCAACATCGCT
-ACTCCTCAACATCCGACCCATCACACCCAACTCGTTCACTCTCACTCGGCTACCCCTCCA
-CGCTGGCTCAACTACGCGACAGATGA
+GATGGAGAGGAGTTTGCG
 ```
 
-2) Get the CNVs of in a chromosome of a strain:
+2) Get the CNVs of a chromosome of a strain:
 ```
-python WeavePop_cli.py cnv --db ../database.db  --strain NRH5084 --chromosome 1
+python weavepop_cli.py cnv --db ../database.db  --strain strainA --chromosome 2
 ```
 ```
-strain  sample  lineage chromosome      start   end     cnv     region_size     repeat_fraction
-NRH5084 SRS8318900      VNBI    1       1       8000    deletion        8000    0.66
-NRH5084 SRS8318900      VNBI    1       2240501 2242557 deletion        2057    0.96
+strain  sample  lineage chromosome      start   end     region_size     cnv     depth   norm_depth      smooth_depth    repeat_fraction        overlap_bp      feature_id
+strainA sample1 VNBI    2       285001  395000  110000  deletion        0.0     0.0     0.0     0.01    1157    CNAG_07466
 ```
 
 3) Make a customized query to get a table with genes with high normalized depth and save it in a file.
 
 ```
-python WeavePop_cli.py query --db ../database.db --query "SELECT sample,gene_id,gene_name,mean_depth_normalized FROM mapq_depth JOIN gff ON gff.feature_id = mapq_depth.feature_id WHERE mapq_depth.primary_tag = 'gene' AND mean_depth_normalized > 5" --output high_depth_genes.tsv
+python weavepop_cli.py query --db ../database.db --query "SELECT sample,gene_id,gene_name,mean_depth_normalized FROM mapq_depth JOIN gff ON gff.feature_id = mapq_depth.feature_id WHERE mapq_depth.primary_tag = 'gene' AND mean_depth_normalized > 4" --output high_depth_genes.tsv
 ```
