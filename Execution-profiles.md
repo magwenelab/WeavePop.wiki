@@ -7,9 +7,6 @@ The mandatory options are:
 * `cores: <n>` or `--cores <n>` to specify the number of cores to use.  
 * `use-conda: True` or `--use-conda` to use the Conda environments.  
 
-If you are using Mamba instead of Miniconda is mandatory to use:   
-* `conda-frontend: mamba` or `--conda-frontend mamba`
-
 Some other useful options:
 
 * `keep-going: True` or `--keep-going` to run everything that can run (i.e. don't stop running the rest after a step fails).  
@@ -23,7 +20,7 @@ snakemake --profile config/default`
 ```
 To set the options in the command line run the workflow as:
 ```
-snakemake --cores <n> --use-conda --conda-frontend mamba
+snakemake --cores <n> --use-conda
 ```
 ## SLURM execution
 
