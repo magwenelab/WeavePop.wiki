@@ -21,7 +21,7 @@ WeavePop/
           weavepop.log  
 ```
 
-You could also have the project directories in the parent directory of `WeavePop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/DiversityPipeline/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker)). When using the container your project directories **must be inside `WeavePop/`**.
+You could also have the project directories in the parent directory of `WeavePop/` (in the `config.yaml` this would look like `project_directory: "../Project"`), **except** if you are using the **container** (see [warning](https://github.com/magwenelab/WeavePop/wiki/Testing#warning-about-repeatmodeler-and-repeatmasker)). When using the container your project directories **must be inside `WeavePop/`**.
 
 `weavepop.log` will have a copy of the `config/default/config.yaml` and `config/config.yaml`, so that you can recreate the complete configuration of a particular run.  
 

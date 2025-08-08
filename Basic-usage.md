@@ -14,11 +14,12 @@ cd /<path-to>/WeavePop/
 ```
 conda activate snakemake
 ```
-6) Run the test dataset. You only need to do this the first time to make sure everything is correctly installed. [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)
+6) Run the test dataset. You only need to do this the first time to allow Snakemake
+to install the environments and to make sure everything works properly on your machine. [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)
 ```
 snakemake --profile test/config/default
 ```
-7) Run.
+7) Run WeavePop with your data.
 ```
 snakemake --profile config/default
 ```

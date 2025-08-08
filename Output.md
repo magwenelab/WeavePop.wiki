@@ -38,7 +38,6 @@ In the config file, you can activate the annotation of the reference genomes by 
 | `04.Intermediate_files/03.References/{lineage}/main_ref.fasta` | Symlink to original FASTA |
 | `04.Intermediate_files/03.References/{lineage}/main_ref.fasta.fai` | FASTA index created by Liftoff |
 | `04.Intermediate_files/03.References/{lineage}/main_ref.gff` | Symlink to fixed GFF |
-| `04.Intermediate_files/03.References/{lineage}/main_ref.gff_db` | DB of GFF created by Liftoff |
 | `04.Intermediate_files/03.References/{lineage}/liftoff.gff` | GFF from Liftoff before polishing |
 | `04.Intermediate_files/03.References/{lineage}/{lineage}_annotated.gff` | GFF from Liftoff, polished |
 | `04.Intermediate_files/03.References/{lineage}/unmapped_features.txt` | List of features not lifted over to the reference genome |
@@ -100,8 +99,6 @@ Always produced.
 | :---------------- | ----: |
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_distribution.tsv` | Distribution of read depth of good quality mappings and all mappings. |
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_summary.tsv` | Mean and median depth of each chromosome and whole genome from good quality mappings and all mappings. |
-| `04.Intermediate_files/01.Samples/depth_quality/{sample}/snps_good.bam` | Filtered BAM file with good quality mappings. |
-| `04.Intermediate_files/01.Samples/depth_quality/{sample}/snps_good.bam.bai` | Index of previous file. |
 | `04.Intermediate_files/01.Samples/filtered_samples/{sample}.txt` | Empty file for surviving samples after the quality filter. |
 | `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineages after the sample filtering. |
 | `04.Intermediate_files/01.Samples/mosdepth/{sample}/*` |  See [Modepth](https://github.com/brentp/mosdepth) output.|
@@ -124,9 +121,6 @@ Always produced.
 | Path | Description | 
 | :---------------- | ----: |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/liftoff/` |  See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage)|
-| `04.Intermediate_files/01.Samples/annotation/{sample}/intergenic.gff` | Polished GFF annotated by Liftoff with added intergenic regions. |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/interg_introns.gff` | Previous file with added introns. |
-| `04.Intermediate_files/01.Samples/annotation/{sample}/annotation.gff.tsv` | Tabular version of previous file. |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/cds.csv` | Tabular version of corresponding FASTA file. Generated only if the database is produced.  |
 | `04.Intermediate_files/01.Samples/annotation/{sample}/proteins.csv` | Tabular version of corresponding FASTA file.Generated only if the database is produced. |
 | **`04.Intermediate_files/02.Dataset/sequences.csv`** | Concatenation of all `cds.csv` and `proteins.csv` files. Generated only if the database is produced.|
@@ -150,7 +144,6 @@ These files are produced if you activate this module or the database module.
 | Path | Description |
 | :---------------- | ----: |
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq_depth_by_window.bed` | MAPQ and mean depth of each window. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ, and mean depth. |
-| `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq.bed` | Mean MAPQ of each position. Positions are 0-Based. Columns are: accession, start, end, and mean MAPQ. |
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/mapq_by_window.bed` | Mean MAPQ of each window. Positions are 0-Based. Columns are: accession, start, end, mean MAPQ. |
 
 </details>
@@ -161,7 +154,7 @@ These files are produced if you activate this module or the database module.
 
 | Path | Description |
 | :---------------- | ----: |
-| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences and genes. Columns are `accession`, `start`, `end`, `cnv` (deletion or duplication), `region_size`, `depth` (median of the mean depth of the windows in the CNV region), `norm_depth` (median of the normalized mean depth of the windows in the CNV region), `smooth_depth` (median of smooth normalized mean depth of the windows in the CNV region), `repeat_fraction` (overlap_bp/region_size), `overlap_bp` (sum of basepairs of all windows in the region that overlap with repetitive sequences), `feature_id` (comma separated list of `gene_id`s that overlap with the region totally or partially) Positions are 1-Based.|
+| `01.Samples/cnv/{sample}/cnv_calls.tsv` | Table of deleted and duplicated regions in each sample and their overlap with repetitive sequences and genes. Columns are `accession`, `start`, `end`, `cnv` (deletion or duplication), `region_size`, `depth` (median of the mean depth of the windows in the CNV region), `norm_depth` (median of the normalized mean depth of the windows in the CNV region), `smooth_depth` (median of smooth normalized mean depth of the windows in the CNV region), `repeat_fraction` (overlap_bp/region_size), `overlap_bp` (sum of base pairs of all windows in the region that overlap with repetitive sequences), `feature_id` (comma separated list of `gene_id`s that overlap with the region totally or partially) Positions are 1-Based.|
 | `01.Samples/cnv/{sample}/cnv_chromosomes.tsv` | Summary metrics per chromosome of the features described in the previous table.|
 | **`02.Dataset/cnv/cnv_calls.tsv`** | Concatenation of all `cnv_calls.tsv` files.|
 | **`02.Dataset/cnv/cnv_chromosomes.tsv`** | Concatenation of all `cnv_chromosomes.tsv` files.|
@@ -194,7 +187,7 @@ These files are produced if you activate this module or the database module.
 | Path | Description |
 | :---------------- | ----: |
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.vcf`| Version of the `{lineage}_intersection.vcf` annotated by SnpEff. Positions are 1-Based. |
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | Modified VCFfile  with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix showing the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
+|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | Modified VCF with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix showing the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_variants.tsv`| Tabular version of the `{lineage}_intersection.vcf`. Positions are 1-Based.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_effects.tsv`| Table with the effects of the possible variants of the lineage. Identified against the annotation of the reference genome of the lineage. |
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_lofs.tsv`|Loss of function output table of SnpEff.|
@@ -202,7 +195,7 @@ These files are produced if you activate this module or the database module.
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_presence.tsv`|Table with the variant IDs and the samples they are present in.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.genes.txt`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
 |`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.html`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
-|`04.Intermediate_files/03.References/snpeff_data/Species_name_{lineage}/`| Directory with the annotation database craeted by SnpEff build for each lineage.|
+|`04.Intermediate_files/03.References/snpeff_data/Species_name_{lineage}/`| Directory with the annotation database created by SnpEff build for each lineage.|
 
 </details>
 
@@ -215,7 +208,7 @@ made by default, the rest are produced if the CNV module is also executed.
 | :---------------- | ----: |
 | `01.Samples/plots/{sample}/depth_chrom_distribution.png` | Depth distribution by chromosome. |
 | `01.Samples/plots/{sample}/depth_global_distribution.png` | Genome-wide depth distribution. |
-| `01.Samples/plots/{sample}/depth_boxplot.png` | Plot of the distribution of the raw, normalized and normalized-smoothed depth of the windows along the chromsomes. |
+| `01.Samples/plots/{sample}/depth_boxplot.png` | Plot of the distribution of the raw, normalized and normalized-smoothed depth of the windows along the chromosomes. |
 | `01.Samples/plots/{sample}/depth_by_windows.png` | Plot of normalized depth of windows along each chromosome, with specified genetic features, called CNVs, and repetitive sequences of the corresponding reference. |
 | `01.Samples/plots/{sample}/mapq.png` | Plot of MAPQ of windows along each chromosome, with specified genetic features, called CNVs, and repetitive sequences of the corresponding reference. |
 | `01.Samples/plots/{sample}/depth_vs_cnvs.png` | Plot of relationship between normalized depth of each chromosome and the percentage of it covered by called deletions and duplications.|
@@ -238,6 +231,6 @@ Activating this module will automatically run everything (except for the plots) 
 This is an SQL Database created with DuckDB. DuckDB does not require primary keys to be declared. In the schema below, when there is one variable in bold, it is a unique variable, and when there are more, their combination is unique.
 
 <div style="text-align: center;">
-  <img src="https://github.com/magwenelab/DiversityPipeline/blob/main/.figs/database.png" alt="Schema of database" />
+  <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/database.png" alt="Schema of database" />
 </div>
 

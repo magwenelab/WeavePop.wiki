@@ -7,16 +7,12 @@ extracts the DNA and amino acid sequences of all transcripts using [AGAT](https:
 annotates the effects of the small variants with [SnpEff](https://pcingola.github.io/SnpEff/), 
 calls Copy-Number Variants, 
 generates a variety of useful diagnostic plots, 
-and integrates all the results into an SQL database. 
+and integrates all the results into an DuckDB (SQL) database. 
 The database allows users to easily explore the results using WeavePop-Shiny, an interactive web app, or the command-line interface WeavePop-CLI.  
 
 
 <div style="text-align: center;">
   <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/pipeline_diagram.png" alt="Pipeline diagram" />
-</div>
-
-<div style="text-align: center;">
-  <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/cnv_calling_diagram.png" alt="CNV calling diagram" />
 </div>
 
 ### Contents
@@ -39,5 +35,5 @@ Comment on any issue, contribution, or question on the [Issues page](https://git
 ### Citation
 PENDING
 
-### Licence
-WeavePop is licensed under the [GNU](https://github.com/magwenelab/DiversityPipeline/blob/containers/LICENSE) licence.
+### License
+WeavePop is licensed under the [GNU](https://github.com/magwenelab/DiversityPipeline/blob/containers/LICENSE) license.

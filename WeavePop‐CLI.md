@@ -5,6 +5,7 @@ WeavePop-CLI has the following commands:
 * cnv : Provides the copy-number variants.
 * metadata : Provides the metadata table.
 * query : Query the database with a customized SQL query.
+* ref-sequences : Provides the FASTA files of the reference genomes.
 * sequences : Provides FASTA files of the sequences.
 * variants : Provides the details and effects of the variants.
 

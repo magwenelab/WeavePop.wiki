@@ -1,5 +1,5 @@
 
-To run the workflow, there are some mandatory command-line options and a lot of optional ones. To make sure you are setting the command-line options correctly and to keep track of them, they can be specified in the `config/default/config.yaml` file for local execution or in the `config/slurm/config.yaml` for SLURM execution. See the [Snakemake documentation](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) for more information.
+To run the workflow, there are some mandatory command-line options and a lot of optional ones. To make sure you are setting the command-line options correctly and to keep track of them, they can be specified in the execution profile `config/default/config.yaml` file for local execution or in `config/slurm/config.yaml` for SLURM execution. See the [Snakemake documentation](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) for more information.
 
 An option that would be `--cores 8` in the command line has the syntax `cores: 8` in the execution profile YAML file.
 
@@ -20,7 +20,7 @@ snakemake --profile config/default`
 ```
 To set the options in the command line run the workflow as:
 ```
-snakemake --cores <n> --use-conda
+snakemake --cores <n> --use-conda --configfile config/config.yaml --p --n
 ```
 ## SLURM execution
 

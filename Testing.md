@@ -12,7 +12,8 @@ The execution profiles already point to the test config file in `test/config/con
 
 #### Warning about RepeatModeler and RepeatMasker
 If you have issues with the steps that run RepeatModeler and RepeatMasker you might need to 
-run them inside the `dfam/tetools` container instead of the Conda environment. Doing this will likely solve the issue but will require more time to run.
+run them inside the `dfam/tetools` container instead of the Conda environment. 
+Doing this will likely solve the issue but will require a bit more time to run.
 To do this, in the `config/config.yaml` file in the `cnv` module set the `use_container` parameter to `True`, 
 and in the `config/default/config.yaml` or `config/slurm/config.yaml` add the following parameters:
 ```
@@ -21,7 +22,8 @@ apptainer-args: "--bind $(pwd):$(pwd)"
 ```
 And use the environment `workflow/envs/snakemake-apptainer.yaml` instead of `workflow/envs/snakemake.yaml`.
 
-If using the container your project directory **must be inside `WeavePop/`**. And for the input files you **must not use symlinks that point to files outside of `WeavePop/`**.
+If using the container your project directory **must be inside `WeavePop/`**. 
+And for the input files you **must not use symlinks that point to files outside of `WeavePop/`**.
 
 Note that the container and the Conda environment use different versions of the software:
 | Software | Conda | Container |
