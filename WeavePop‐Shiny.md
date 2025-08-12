@@ -16,5 +16,5 @@ shiny run app.py
 These steps assume that you are using a local machine. If you have WeavePop and your results in a remote machine you can either download `query_database/` and the `results/02.Datasets/database.db` file and do the installation and use the WeavePop-Shiny locally, or use VSCode with the Remote extension and Shiny extension to use the WeavePop-Shiny remotely.
 
 <div style="text-align: center;">
-  <img src=".figs/shiny.png" alt="Shiny CNV window example" />
+  <img src="https://github.com/magwenelab/WeavePop/blob/main/.figs/shiny.png" alt="Shiny window example" />
 </div>
