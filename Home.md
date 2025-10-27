@@ -16,24 +16,27 @@ The database allows users to easily explore the results using WeavePop-Shiny, an
 </div>
 
 ### Contents
-* [Home](https://github.com/magwenelab/DiversityPipeline/wiki/Home)  
-* [Basic usage](https://github.com/magwenelab/DiversityPipeline/wiki/Basic-usage)  
-* [Working with multiple projects and runs](https://github.com/magwenelab/DiversityPipeline/wiki/Working-with-multiple-projects-and-runs)  
-* [Execution profiles](https://github.com/magwenelab/DiversityPipeline/wiki/Execution-profiles)
-* [Installation](https://github.com/magwenelab/DiversityPipeline/wiki/Installation)  
-* [Input files](https://github.com/magwenelab/DiversityPipeline/wiki/Input-files)  
-* [Configuration](https://github.com/magwenelab/DiversityPipeline/wiki/Configuration)  
-* [Output](https://github.com/magwenelab/DiversityPipeline/wiki/Output)  
-* [Testing](https://github.com/magwenelab/DiversityPipeline/wiki/Testing)  
-* [WeavePop-Shiny](https://github.com/magwenelab/DiversityPipeline/wiki/WeavePop%E2%80%90Shiny)
-* [WeavePop-CLI](https://github.com/magwenelab/DiversityPipeline/wiki/WeavePop%E2%80%90CLI)
-* [Workflow steps](https://github.com/magwenelab/DiversityPipeline/wiki/Workflow-steps)
+* [Home](https://github.com/magwenelab/WeavePop/wiki/Home)  
+* [Basic usage](https://github.com/magwenelab/WeavePop/wiki/Basic-usage)  
+* [Working with multiple projects and runs](https://github.com/magwenelab/WeavePop/wiki/Working-with-multiple-projects-and-runs)  
+* [Execution profiles](https://github.com/magwenelab/WeavePop/wiki/Execution-profiles)
+* [SLURM execution](https://github.com/magwenelab/WeavePop/wiki/SLURM-Execution)
+* [Installation](https://github.com/magwenelab/WeavePop/wiki/Installation)  
+* [Input files](https://github.com/magwenelab/WeavePop/wiki/Input-files)  
+* [Configuration](https://github.com/magwenelab/WeavePop/wiki/Configuration)  
+* [Output](https://github.com/magwenelab/WeavePop/wiki/Output)  
+* [Testing](https://github.com/magwenelab/WeavePop/wiki/Testing)  
+* [WeavePop-Shiny](https://github.com/magwenelab/WeavePop/wiki/WeavePop%E2%80%90Shiny)
+* [WeavePop-CLI](https://github.com/magwenelab/WeavePop/wiki/WeavePop%E2%80%90CLI)
+* [Workflow steps](https://github.com/magwenelab/WeavePop/wiki/Workflow-steps)
 
 ### Issues
-Comment on any issue, contribution, or question on the [Issues page](https://github.com/magwenelab/DiversityPipeline/issues)
+Comment on any issue, contribution, or question on the [Issues page](https://github.com/magwenelab/WeavePop/issues)
 
 ### Citation
-PENDING
+WeavePop: A bioinformatics workflow to explore and analyze genomic variants of eukaryotic populations
+Claudia Zirión-Martínez, Paul M. Magwene
+bioRxiv 2025.08.15.670593; doi: https://doi.org/10.1101/2025.08.15.670593
 
 ### License
-WeavePop is licensed under the [GNU](https://github.com/magwenelab/DiversityPipeline/blob/containers/LICENSE) license.
+WeavePop is licensed under the [GNU](https://github.com/magwenelab/WeavePop/blob/main/LICENSE) license.

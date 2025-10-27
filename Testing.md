@@ -1,32 +1,15 @@
 ### Testing
 
-We included a minimal test dataset in `test/` that you can use to check the installation.  
+We included a minimal test dataset in `test/` that you should use to run WeavePop 
+for the first time. During this first run, Snakemake will install all the required 
+software in Conda environments in the `.snakemake/` directory.
 
 ```
 cd /<path-to>/WeavePop/
 conda activate snakemake
 snakemake --profile test/config/default
 ```
-If you will test the installation in SLURM use the execution profile `test/config/slurm` instead. 
-The execution profiles already point to the test config file in `test/config/config.yaml`.
 
-#### Warning about RepeatModeler and RepeatMasker
-If you have issues with the steps that run RepeatModeler and RepeatMasker you might need to 
-run them inside the `dfam/tetools` container instead of the Conda environment. 
-Doing this will likely solve the issue but will require a bit more time to run.
-To do this, in the `config/config.yaml` file in the `cnv` module set the `use_container` parameter to `True`, 
-and in the `config/default/config.yaml` or `config/slurm/config.yaml` add the following parameters:
-```
-use-apptainer: True
-apptainer-args: "--bind $(pwd):$(pwd)"
-```
-And use the environment `workflow/envs/snakemake-apptainer.yaml` instead of `workflow/envs/snakemake.yaml`.
-
-If using the container your project directory **must be inside `WeavePop/`**. 
-And for the input files you **must not use symlinks that point to files outside of `WeavePop/`**.
-
-Note that the container and the Conda environment use different versions of the software:
-| Software | Conda | Container |
-| :---- |----: | ----: |
-RepeatModeler  | 2.0.1 | 2.0.6
-RepeatMasker | 4.1.2 | 4.1.7-p1
+If you will test the installation in SLURM, use the environment `snakemake-apptainer` 
+and the execution profile `test/config/slurm` instead. Check the Wiki [SLURM Execution](https://github.com/magwenelab/WeavePop/wiki/SLURM-Execution).
+The execution profiles already point to the corresponding test config files.

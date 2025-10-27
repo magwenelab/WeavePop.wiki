@@ -15,10 +15,10 @@ If the plotting will be activated, you need one metadata column to color the sam
 * `config/chromosomes.csv`: A comma-separated table with one row per chromosome per lineage. [Example](https://github.com/magwenelab/WeavePop/blob/main/test/config/chromosomes.csv).  
 Mandatory columns with these exact names:  
   * `lineage`: Lineage name (the same as in the metadata table and the names of the reference files)  
-  * `accession`: Sequence ID of the chromosomes in the FASTA and GFF of the reference of each lineage. Make sure each chromosome ID is not repeated in this file.     
+  * `accession`: Sequence ID of the chromosomes in the FASTA and GFF of the reference of each lineage. Make sure each accession is not repeated in this file.     
   * `chromosome`: Common name of the chromosome, e.g. chr01, 1, VNI_chr01.  
 
-* `config/RepBase_<version>.fasta`: Database of repetitive sequences in FASTA format to use for RepeatMasker. Needed if the CNV, plotting, or database modules are activated.   
+* `config/RepBase_<version>.fasta`: Database of repetitive sequences in FASTA format to use for RepeatMasker. Needed if the CNV or database modules are activated.   
 We recommend the [RepBase database](https://www.girinst.org/server/RepBase/). You need to download it, extract the files, and concatenate them all in one FASTA file `config/RepBase_<version>.fasta`.
 ```
 # Download the latest version and run the following:

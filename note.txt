@@ -1,0 +1,31 @@
+        ui.h3("Copy number variants")
+        ui.markdown(
+            """
+            **CNV type / cnv**: The type of copy number variant (deletion or duplication).  
+            **Size range**: The range of sizes of the CNVs to include in the table.  
+            **size**: The size of the CNV in base pairs.  
+            **Repeats threshold**: Parameter to filter out CNVs with a repeat_fraction larger than this threshold.  
+            **repeat_fraction**: The proportion of the CNV that is covered by repetitive sequences. 
+            **repeat_overlap_bp**: The number of base pairs of the CNV that is covered by repetitive sequences.  
+            **depth**: The mean depth of the windows in the CNV.  
+            **norm_depth**: The mean depth of the windows in the CNV, normalized by the genome-wide depth.   
+            **smooth_depth**: The normalized mean depth of the windows in the CNV after applying a smoothing function.  
+            """)
+        ui.h3("Chromosome CNVs")
+        ui.markdown(
+            """
+            **cnv**: Type of copy number variant (deletion, duplication or single-copy).
+            **n_cnvs**: Number of CNVs in the chromosome.  
+            **total_size**: Sum of the size in base pairs of the CNVs in the chromosome.  
+            **coverage_percent**: Proportion of the chromosome that is covered by CNVs.  
+            **size_smallest**: Size in base pairs of the smallest CNV in the chromosome.  
+            **size_largest**: Size in base pairs of the largest CNV in the chromosome.  
+            **norm_depth_mean**: Mean of the normalized depth of the windows in the CNVs in the chromosome.  
+            **norm_depth_median**: Median of the normalized depth of the windows in the CNVs in the chromosome.  
+            **smooth_depth_mean**: Mean of the smoothed normalized depth of the windows in the CNVs in the chromosome.  
+            **smooth_depth_median**: Median of the smoothed normalized depth of the windows in the CNVs in the chromosome.  
+            **chrom_depth**: Median of the depth of the windows in the chromosome.  
+            **chrom_norm_depth**: Normalized median of the depth of the windows in the chromosome.  
+            **genome_depth**: Median of the depth of the windows in the genome.  
+            """
+        )

@@ -21,7 +21,9 @@ conda config --set channel_priority strict
 Use the green button `<> Code` and click `Download ZIP`.  
 Extract the `.zip` file to a directory called `WeavePop/`.
 
-* Option 2: Use Snakedeploy (PENDING)
+* Option 2: Use Snakedeploy 
+
+Follow the instructions in the [Snakemake Workflow Catalog](https://snakemake.github.io/snakemake-workflow-catalog/docs/workflows/magwenelab/WeavePop.html)
 
 ### 3) Install the Snakemake Conda environment
 
