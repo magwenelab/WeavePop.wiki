@@ -4,12 +4,16 @@ To run WeavePop in a cluster that uses SLURM, we created the execution profile
 `config/slurm/config.yaml`. It sets the Snakemake `executor` option to `slurm`, 
 to allow Snakemake to submit each rule of the workflow as a SLURM job, and it sets the 
 resources for the jobs.   
-When running WeavePop in SLURM, we found issues in the steps involving RepeatModeler 
+When testing WeavePop in Linux systems different than Ubuntu, we found issues in the steps involving RepeatModeler 
 and RepeatMasker, so we recommend using the Apptainer container `dfam/tetools` for this rules, 
-instead of the Conda environment. For this, the `workflow/envs/snakemake-apptainer.yaml` 
-environment includes the installation of Apptainer, and the execution profile includes 
-Snakemake parameters to us the container. 
-In the configuration file the parameter `repeats: use_container:` must be set to `True` to use it.
+instead of the Conda environment. 
+To do this:
+* Use the `workflow/envs/snakemake-apptainer.yaml` environment, which includes the installation of Apptainer.  
+* In the execution profile use the Snakemake parameters to us the container. `use-apptainer: True` and `apptainer-args: "--bind $(pwd):$(pwd)"`.  
+* In the configuration file set the parameter `repeats: use_container:` to `True`.
+
+By default the test execution profile and configuration file come with the 
+parameters to use the container.
 
 When using the container, your project directory **must be inside `WeavePop/`**. 
 And for the input files you **must not use symlinks that point to files outside of `WeavePop/`**.
