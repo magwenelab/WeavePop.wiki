@@ -255,7 +255,6 @@ Produced when `plotting: activate: True` and the corresponding modules are activ
 | `01.Samples/plots/{sample}/variants_by_windows_privateness.png` | Plot of number of variants per window in each privateness category.| Snpeff |
 | `02.Dataset/plots/{lineage}_variant_summary.png` | Barplot of number of variants per category in a lineage.| Snpeff |
 | `02.References/{lineage}/{lineage}_variants_by_windows.png` | Number of reference private variants per window along chromosomes. | Snpeff |
-| `02.References/{lineage}/{lineage}_unmapped.png` | Position along chromosomes of the genes of the main reference not annotated in the genome of the corresponding lineage.| Annotate references |
 
 <details>
 <summary> Intermediate files </summary> 
