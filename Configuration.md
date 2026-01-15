@@ -19,18 +19,19 @@ To use the container for the RepeatModeler and RepeatMasker steps (described in 
 
 ### Depth and quality analysis and filter
 
-`low_MAPQ_limit:` Max MAPQ to be considered low quality.
-`high_MAPQ_limit:` Min MAPQ to be considered high quality.
+`low_MAPQ_limit:` Max MAPQ to be considered low quality.  
+`high_MAPQ_limit:` Min MAPQ to be considered high quality.  
 
-`min_mapq:`Minimum mapping quality to be considered a good read alignment.
-`min_percent_coverage:` If the percent of the genome covered by good-quality read alignments is below this value, the sample is flagged.
-`min_percent_MAPQ:` 80 # If the percent of high-quality reads is below this value, the sample is flagged.
-`min_genome-wide_depth:` 2 # If genome-wide depth is below this value, the sample is flagged.
-`min_percent_mapped_reads:` 90 # If the percent of mapped reads is below this value, the sample is flagged.
-`mosdepth: window:`  Window size for mosdepth.
+`min_mapq:`Minimum mapping quality to be considered a good read alignment.  
+`min_percent_coverage:` If the percent of the genome covered by good-quality read alignments is below this value, the sample is flagged.  
+`min_percent_MAPQ:` If the percent of high-quality reads is below this value, the sample is flagged.  
+`min_genome-wide_depth:` If genome-wide depth is below this value, the sample is flagged.  
+`min_percent_mapped_reads:` If the percent of mapped reads is below this value, the sample is flagged.  
+`mosdepth: window:`  Window size for mosdepth.  
 
 ### Copy-number variant calling
-`smoothing_size:` Parameter for median filtering smoothing of the read depth.
-`depth_threshold:` Min deviation from the global depth to be considered a CNV.
+
+`smoothing_size:` Parameter for median filtering smoothing of the read depth.  
+`depth_threshold:` Min deviation from the global depth to be considered a CNV.  
 
 
