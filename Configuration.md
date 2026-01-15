@@ -19,19 +19,21 @@ To use the container for the RepeatModeler and RepeatMasker steps (described in 
 
 ### Depth and quality analysis and filter
 
-`low_MAPQ_limit:` Max MAPQ to be considered low quality.  
-`high_MAPQ_limit:` Min MAPQ to be considered high quality.  
+`low_MAPQ_limit:` Max MAPQ to be considered low quality. Reads with a MAPQ lower than this will be counted in the column `low_mapq` of `mapping_stats.tsv`.   
+`high_MAPQ_limit:` Min MAPQ to be considered high quality. Reads with a MAPQ higher than this will be counted in the column `high_mapq` of `mapping_stats.tsv`. The reads in between `low_MAPQ_limit` and `high_MAPQ_limit` will be counted in the column `intermediate_mapq`.
 
-`min_mapq:`Minimum mapping quality to be considered a good read alignment.  
+`min_mapq:`Minimum mapping quality to be considered a good read alignment. The reads with MAPQ lower than this will be filtered out from the  BAM file and will not be used for the CNV analysis and analysis of depth and quality of genetic features.
+
 `min_percent_coverage:` If the percent of the genome covered by good-quality read alignments is below this value, the sample is flagged.  
 `min_percent_MAPQ:` If the percent of high-quality reads is below this value, the sample is flagged.  
 `min_genome-wide_depth:` If genome-wide depth is below this value, the sample is flagged.  
 `min_percent_mapped_reads:` If the percent of mapped reads is below this value, the sample is flagged.  
-`mosdepth: window:`  Window size for mosdepth.  
+The flagged samples can be excluded with the `filter` option.  
+
+`mosdepth: window:`  Window size for mosdepth. This is the size in base pairs of the windows in the CNV analysis and analysis of depth and quality of genetic features. The smaller the size, the more resolution in the results, but longer runtimes and file sizes. Larger windows give smoother results.  
 
 ### Copy-number variant calling
 
-`smoothing_size:` Parameter for median filtering smoothing of the read depth.  
-`depth_threshold:` Min deviation from the global depth to be considered a CNV.  
-
+`smoothing_size:` Parameter for median filtering smoothing of the read depth. This is the `size` parameter in the [scipy.ndimage.median_filter function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html). The smaller the value, the more resolution in the called CNVs. With large values small CNVs won't be detected but more continuous CNVs will be called.  
+`depth_threshold:` Min deviation from the global depth to be considered a CNV. This is the threshold that defines if a window is called as dulication (smooth normalized depth > 1 + depth_threshold) , deletion (smooth normalized depth < 1 - depth_threshold) or single-copy (in between).
 
