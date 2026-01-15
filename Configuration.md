@@ -30,10 +30,10 @@ To use the container for the RepeatModeler and RepeatMasker steps (described in 
 `min_percent_mapped_reads:` If the percent of mapped reads is below this value, the sample is flagged.  
 The flagged samples can be excluded with the `filter` option.  
 
-`mosdepth: window:`  Window size for mosdepth. This is the size in base pairs of the windows in the CNV analysis and analysis of depth and quality of genetic features. The smaller the size, the more resolution in the results, but longer runtimes and file sizes. Larger windows give smoother results.  
+`mosdepth: window:`  Window size for mosdepth. This is the size in base pairs of the windows in the CNV analysis and analysis of depth and quality of genetic features. The smaller the size, the higher the resolution in the results, but longer runtimes and file sizes. Larger windows give smoother results.  
 
 ### Copy-number variant calling
 
-`smoothing_size:` Parameter for median filtering smoothing of the read depth. This is the `size` parameter in the [scipy.ndimage.median_filter function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html). The smaller the value, the more resolution in the called CNVs. With large values small CNVs won't be detected but more continuous CNVs will be called.  
-`depth_threshold:` Min deviation from the global depth to be considered a CNV. This is the threshold that defines if a window is called as dulication (smooth normalized depth > 1 + depth_threshold) , deletion (smooth normalized depth < 1 - depth_threshold) or single-copy (in between).
+`smoothing_size:` Parameter for median filtering smoothing of the read depth. This is the `size` parameter in the [scipy.ndimage.median_filter function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html). The smaller the value, the more resolution in the called CNVs. With large values, small CNVs won't be detected, but more continuous CNVs will be called.  
+`depth_threshold:` Min deviation from the global depth to be considered a CNV. This is the threshold that defines if a window is called as duplication (smooth normalized depth > 1 + depth_threshold), deletion (smooth normalized depth < 1 - depth_threshold), or single-copy (in between).
 
