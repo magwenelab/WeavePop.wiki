@@ -40,7 +40,7 @@ GATGGAGAGGAGTTTGCG
 python weavepop_cli.py cnv --db ../database.db  --strain strainA --chromosome 2
 ```
 ```
-strain  sample  lineage chromosome      start   end     region_size     cnv     depth   norm_depth      smooth_depth    repeat_fraction        overlap_bp      feature_id
+strain  sample  ref_genome chromosome      start   end     region_size     cnv     depth   norm_depth      smooth_depth    repeat_fraction        overlap_bp      feature_id
 strainA sample1 VNBI    2       285001  395000  110000  deletion        0.0     0.0     0.0     0.01    1157    CNAG_07466
 ```
 

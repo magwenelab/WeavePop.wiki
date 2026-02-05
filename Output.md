@@ -18,11 +18,11 @@ Rules files:
 
 | Path | Description | If activated |
 | :---------------- | ----: |----: |
-| `03.References/{lineage}/{lineage}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated, it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.||
-| `03.References/{lineage}/{lineage}.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), `lineage`, and `identical_to_main_ref`, ('matches_ref_protein', added by Liftoff if used)	`start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon' added by Liftoff if used).||
-| **`03.References/all_lineages.gff.tsv`** | Concatenation of the previous table of all lineages. Positions are 1-Based. | database |
+| `03.References/{ref_genome}/{ref_genome}.gff` | Standardized GFF file of the reference genome with added introns, intergenic regions, and repetitive sequences. If the reference annotation was activated, it is the processed result of Liftoff annotation using the main reference. Positions are 1-Based.||
+| `03.References/{ref_genome}/{ref_genome}.gff.tsv` | Tabular version of the previous file. Positions are 1-Based. Column names different from standard GFF format: `accession` ('seq_id'), `feature_id` ('ID'), `gene_name` ('Name'), `gene_id` ('locus'), `old_feature_id` (original ID before fixing), `ref_genome`, and `identical_to_main_ref`, ('matches_ref_protein', added by Liftoff if used)	`start_stop_mutation` (union of columns: 'missing_start_codon', 'missing_stop_codon', 'inframe_stop_codon' added by Liftoff if used).||
+| **`03.References/all_ref_genomes.gff.tsv`** | Concatenation of the previous table of all ref_genomes. Positions are 1-Based. | database |
 |`03.References/refs_unmapped_features.tsv` | Table with the genes that were not mapped in each reference when Liftoff from the main reference was done. Along with the information of the genes, there is one column per reference genome with the value `unmapped` or blank.  | annotate_references |
-| `03.References/{lineage}/{lineage}_repeats.bed` | BED file of regions with repetitive sequences identified by RepeatMasker. Each region is the intersection of different types of repetitive sequences identified. Columns are Accession, Start, End, Types (comma-separated list of types in the region). Positions are 0-Based. | repeats |
+| `03.References/{ref_genome}/{ref_genome}_repeats.bed` | BED file of regions with repetitive sequences identified by RepeatMasker. Each region is the intersection of different types of repetitive sequences identified. Columns are Accession, Start, End, Types (comma-separated list of types in the region). Positions are 0-Based. | repeats |
 
 
 <details>
@@ -30,40 +30,40 @@ Rules files:
 
 | Path | Description | If activated |
 | :---------------- | ----: | ----: |
-| `04.Intermediate_files/03.References/{lineage}/intermediate_liftoff/` | See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage) | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/main_ref.fasta` | Symlink to original FASTA | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/main_ref.fasta.fai` | FASTA index created by Liftoff | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/main_ref.gff` | Symlink to fixed GFF | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/liftoff.gff` | GFF from Liftoff before polishing | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/unmapped_features.txt` | List of features not lifted over to the reference genome | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/intermediate_liftoff/` | See [Liftoff output](https://github.com/agshumate/Liftoff?tab=readme-ov-file#usage) | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/main_ref.fasta` | Symlink to original FASTA | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/main_ref.fasta.fai` | FASTA index created by Liftoff | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/main_ref.gff` | Symlink to fixed GFF | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/liftoff.gff` | GFF from Liftoff before polishing | annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/unmapped_features.txt` | List of features not lifted over to the reference genome | annotate_references |
 | `04.Intermediate_files/03.References/main_ref_fixed_description.gff` | GFF with description tag instead of product tag| annotate_references |
 | `04.Intermediate_files/03.References/main_ref_fixed_ID.gff` | GFF with fixed IDs | annotate_references |
 | `04.Intermediate_files/03.References/main_ref_fixed_locus.gff` | GFF with locus tag added | annotate_references |
 | `04.Intermediate_files/03.References/main_ref_fixed.tsv` | Table version of fixed_description GFF | annotate_references |
 | `04.Intermediate_files/03.References/main_ref.gff` | Final fixed GFF with new IDs in the shape of `<locus>-<level2 tag and number>-<level3 tag and number>` | annotate_references |
 | `04.Intermediate_files/03.References/main_ref.tsv` | TSV version of fixed GFF | annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.mmi` | Index of FASTA file| annotate_references |
-| `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/{lineage}.bed` | BED file of simple repetitive sequences. Positions are 0-Based. | repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/01_simple/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/02_complex/{lineage}.bed` | BED file of complex repetitive sequences. Positions are 0-Based. | repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/02_complex/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/03_known/{lineage}.bed`| BED file of known repetitive sequences. Positions are 0-Based. |  repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/03_known/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/04_unknown/{lineage}.bed` | BED file of unknown repetitive sequences. Positions are 0-Based. |  repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/04_unknown/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/db_rmodeler/` | Database created with RepeatModeler's BuildDatabase | repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/known.fa` | FASTA file of known families of repetitive sequences identified by RepeatModeler | repeats |
-| `04.Intermediate_files/03.References/{lineage}/repeats/unknown.fa` | FASTA file of unknown families of repetitive sequences identified by RepeatModeler | repeats |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_annotated.gff` | Polished GFF from Liftoff when reference is annotated, or standardized provided GFF when not | |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_interg_introns.gff` | `{lineage}_annotated.gff` plus intergenic regions and introns ||
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_intergenic.gff` | `{lineage}_annotated.gff` plus intergenic regions ||
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff` | `{lineage}_annotated.gff` plus intergenic regions, introns, and fraction of repetitive sequences (zero when repeats not activated) ||
-| `04.Intermediate_files/03.References/{lineage}/{lineage}_repeats.gff.tsv` | Tabular version of the previous file ||
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta.fai` | Index of FASTA file|
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.cds.fa` | Nucleotide sequences of all transcripts in reference genome. |snpeff / database|
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.cds.csv` | Tabular version of previous file. |database|
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.fa`| Protein sequences of all isoforms in reference genome. |snpeff / database|
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.prots.csv`| Tabular version of previous file. |database|
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.fasta.mmi` | Index of FASTA file| annotate_references |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/01_simple/{ref_genome}.bed` | BED file of simple repetitive sequences. Positions are 0-Based. | repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/01_simple/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/02_complex/{ref_genome}.bed` | BED file of complex repetitive sequences. Positions are 0-Based. | repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/02_complex/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/03_known/{ref_genome}.bed`| BED file of known repetitive sequences. Positions are 0-Based. |  repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/03_known/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/04_unknown/{ref_genome}.bed` | BED file of unknown repetitive sequences. Positions are 0-Based. |  repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/04_unknown/` | See [RepeatMasker output](https://www.repeatmasker.org/webrepeatmaskerhelp.html)| repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/db_rmodeler/` | Database created with RepeatModeler's BuildDatabase | repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/known.fa` | FASTA file of known families of repetitive sequences identified by RepeatModeler | repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/repeats/unknown.fa` | FASTA file of unknown families of repetitive sequences identified by RepeatModeler | repeats |
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}_annotated.gff` | Polished GFF from Liftoff when reference is annotated, or standardized provided GFF when not | |
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}_interg_introns.gff` | `{ref_genome}_annotated.gff` plus intergenic regions and introns ||
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}_intergenic.gff` | `{ref_genome}_annotated.gff` plus intergenic regions ||
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}_repeats.gff` | `{ref_genome}_annotated.gff` plus intergenic regions, introns, and fraction of repetitive sequences (zero when repeats not activated) ||
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}_repeats.gff.tsv` | Tabular version of the previous file ||
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.fasta.fai` | Index of FASTA file|
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.cds.fa` | Nucleotide sequences of all transcripts in reference genome. |snpeff / database|
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.cds.csv` | Tabular version of previous file. |database|
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.prots.fa`| Protein sequences of all isoforms in reference genome. |snpeff / database|
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.prots.csv`| Tabular version of previous file. |database|
 | `04.Intermediate_files/03.References/all_refs_sequences.csv` | Concatenation of all CSV files of sequences from all references. |database|
 | `04.Intermediate_files/03.References/fake_repeats.fasta` | Fake database for RepeatMasker. If selected to use a fake database. | repeats, use_fake_database |
 
@@ -94,7 +94,7 @@ Output always produced:
 | `01.Samples/depth_quality/{sample}/mapping_stats.tsv` | Mapping quality and depth statistics. | 
 | `02.Dataset/depth_quality/mapping_stats.tsv` | Concatenation of `mapping_stats.tsv` files of all samples with a quality warning dependent on user-defined thresholds. |
 | **`02.Dataset/metadata.csv`** | Metadata table with samples that survived the quality filter. |
-| **`02.Dataset/chromosomes.csv`** | Table of chromosome names and lengths of the lineages that survived the quality filter. |
+| **`02.Dataset/chromosomes.csv`** | Table of chromosome names and lengths of the ref_genomes that survived the quality filter. |
 
 <details>
 <summary> Intermediate files </summary> 
@@ -105,10 +105,10 @@ Output always produced:
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_distribution.tsv` | Distribution of read depth of good quality mappings and all mappings. |
 | `04.Intermediate_files/01.Samples/depth_quality/{sample}/depth_summary.tsv` | Mean and median depth of each chromosome and whole genome from good quality mappings and all mappings. |
 | `04.Intermediate_files/01.Samples/filtered_samples/{sample}.txt` | Empty file for surviving samples after the quality filter. |
-| `04.Intermediate_files/03.References/filtered_lineages/{lineage}.txt` | Empty file for surviving lineages after the sample filtering. |
-| `04.Intermediate_files/03.References/{lineage}/chromosome_lengths.csv` | Table of chromosome lengths of the lineage. |
-| `04.Intermediate_files/03.References/{lineage}/chromosomes.csv` | Table of chromosome names and lengths of the lineage. |
-| `04.Intermediate_files/03.References/chromosomes.csv` | Table of chromosome names and lengths of all the lineages. |
+| `04.Intermediate_files/03.References/filtered_ref_genomes/{ref_genome}.txt` | Empty file for surviving ref_genomes after the sample filtering. |
+| `04.Intermediate_files/03.References/{ref_genome}/chromosome_lengths.csv` | Table of chromosome lengths of the ref_genome. |
+| `04.Intermediate_files/03.References/{ref_genome}/chromosomes.csv` | Table of chromosome names and lengths of the ref_genome. |
+| `04.Intermediate_files/03.References/chromosomes.csv` | Table of chromosome names and lengths of all the ref_genomes. |
 
 
 Output produced when needed by the modules Depth and quality of genetic features and CNV calling:
@@ -123,14 +123,14 @@ Output produced when needed by the modules Depth and quality of genetic features
 Rules file: `workflow/rules/snpeff.smk`  
 Produced when `snpeff: activate: True` or `database: activate: True`:    
 
-These tables are the concatenation of the corresponding tables of all lineages, described in the intermediate files.  
+These tables are the concatenation of the corresponding tables of all reference genomes, described in the intermediate files.  
 | Path | Description |
 | :---------------- | ----: |
-| **`02.Dataset/snpeff/effects.tsv`**|Table with the effects of the possible variants of each lineage. Identified against the annotation of the reference genome of the corresponding lineage. |
+| **`02.Dataset/snpeff/effects.tsv`**|Table with the effects of the possible variants of each ref_genome. Identified against the annotation of the corresponding reference genome. |
 | **`02.Dataset/snpeff/lofs.tsv`**|Loss of function output table of SnpEff.|
 | **`02.Dataset/snpeff/nmds.tsv`**|Nonsense-mediated decay output table of SnpEff.|
 | **`02.Dataset/snpeff/presence.tsv`**|Table with the variant IDs and the samples they are present in.|
-| **`02.Dataset/snpeff/variants.tsv`**|Tabular version of the `{lineage}_intersection.vcf`. Positions are 1-Based.|
+| **`02.Dataset/snpeff/variants.tsv`**|Tabular version of the `{ref_genome}_union.vcf`. Positions are 1-Based.|
 | **`02.Dataset/snpeff/variant_classification.tsv`**|Table with classification of each variant (`var_id`) according to privateness category (`category`: If variant in 1 sample "Private", if in all samples "Reference private", if in more than 1 but not all "Non-private") and impact (`impact`: Highest ranking impact (HIGH > MODERATE > LOW > MODIFIER) among the set of effects of the variant).|
 
 <details>
@@ -138,18 +138,18 @@ These tables are the concatenation of the corresponding tables of all lineages, 
 
 | Path | Description |
 | :---------------- | ----: |
-|`04.Intermediate_files/03.References/snpeff_data/Species_name_{lineage}/`| Directory with the annotation database created by SnpEff build for each lineage.|
-|`04.Intermediate_files/03.References/snpeff_data/{lineage}.done`| Empty file indicating completion of SnpEff database.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_intersection.vcf` | Modified VCF with the description of all the possible variants in the lineage. The MAT field in INFO is a matrix showing the presence/absence of the variant in the samples of the lineage. Positions are 1-Based.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.vcf`| Version of the `{lineage}_intersection.vcf` annotated by SnpEff. Positions are 1-Based. |
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.html`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_snpeff.genes.txt`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_presence.tsv`|Table with the variant IDs and the samples they are present in.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_variants.tsv`| Tabular version of the `{lineage}_intersection.vcf`. Positions are 1-Based.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_variant_classification.tsv`| Table with classification of each variant (`var_id`) according to privateness category (`category`: If variant in 1 sample "Private", if in all samples "Reference private", if in more than 1 but not all "Non-private") and impact (`impact`: Highest ranking impact (HIGH > MODERATE > LOW > MODIFIER) among the set of effects of the variant).|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_effects.tsv`| Table with the effects of the possible variants of the lineage. Identified against the annotation of the reference genome of the lineage. |
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_lofs.tsv`|Loss of function output table of SnpEff.|
-|`04.Intermediate_files/02.Dataset/snpeff/{lineage}_nmds.tsv`|Nonsense-mediated decay output table of SnpEff.|
+|`04.Intermediate_files/03.References/snpeff_data/Species_name_{ref_genome}/`| Directory with the annotation database created by SnpEff build for each ref_genome.|
+|`04.Intermediate_files/03.References/snpeff_data/{ref_genome}.done`| Empty file indicating completion of SnpEff database.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_union.vcf` | Modified VCF with the description of all the possible variants in the ref_genome. The MAT field in INFO is a matrix showing the presence/absence of the variant in the samples of the ref_genome. Positions are 1-Based.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_snpeff.vcf`| Version of the `{ref_genome}_union.vcf` annotated by SnpEff. Positions are 1-Based. |
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_snpeff.html`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_snpeff.genes.txt`|See [SnpEff](https://pcingola.github.io/SnpEff/) output.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_presence.tsv`|Table with the variant IDs and the samples they are present in.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_variants.tsv`| Tabular version of the `{ref_genome}_union.vcf`. Positions are 1-Based.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_variant_classification.tsv`| Table with classification of each variant (`var_id`) according to privateness category (`category`: If variant in 1 sample "Private", if in all samples "Reference private", if in more than 1 but not all "Non-private") and impact (`impact`: Highest ranking impact (HIGH > MODERATE > LOW > MODIFIER) among the set of effects of the variant).|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_effects.tsv`| Table with the effects of the possible variants of the ref_genome. Identified against the annotation of the reference genome. |
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_lofs.tsv`|Loss of function output table of SnpEff.|
+|`04.Intermediate_files/02.Dataset/snpeff/{ref_genome}_nmds.tsv`|Nonsense-mediated decay output table of SnpEff.|
 
 
 </details>
@@ -253,8 +253,8 @@ Produced when `plotting: activate: True` and the corresponding modules are activ
 | `01.Samples/plots/{sample}/variants_summary.png` | Barplot of number of variants per category. | Snpeff |
 | `01.Samples/plots/{sample}/variants_by_windows_impact.png` | Plot of number of variants per window in each impact category. | Snpeff |
 | `01.Samples/plots/{sample}/variants_by_windows_privateness.png` | Plot of number of variants per window in each privateness category.| Snpeff |
-| `02.Dataset/plots/{lineage}_variant_summary.png` | Barplot of number of variants per category in a lineage.| Snpeff |
-| `02.References/{lineage}/{lineage}_variants_by_windows.png` | Number of reference private variants per window along chromosomes. | Snpeff |
+| `02.Dataset/plots/{ref_genome}_variant_summary.png` | Barplot of number of variants per category in a ref_genome.| Snpeff |
+| `02.References/{ref_genome}/{ref_genome}_variants_by_windows.png` | Number of reference private variants per window along chromosomes. | Snpeff |
 
 <details>
 <summary> Intermediate files </summary> 
@@ -276,7 +276,7 @@ Rules file: `workflow/rules/common.smk`
 
 | Path | Description |
 | :---------------- | ----: |
-| `04.Intermediate_files/03.References/{lineage}/{lineage}.fasta` | Symlink to original FASTA |
+| `04.Intermediate_files/03.References/{ref_genome}/{ref_genome}.fasta` | Symlink to original FASTA |
 | `04.Intermediate_files/03.References/agat_config.yaml` | Config file for AGAT |
 
 </details>
