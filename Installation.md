@@ -18,8 +18,7 @@ conda config --set channel_priority strict
 
 * Option 1: Download this GitHub repository
 
-Use the green button `<> Code` and click `Download ZIP`.  
-Extract the `.zip` file to a directory called `WeavePop/`.
+Go to [Releases](https://github.com/magwenelab/WeavePop/releases) and download the source code of the latest one.
 
 * Option 2: Use Snakedeploy 
 
