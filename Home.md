@@ -34,9 +34,7 @@ The database allows users to easily explore the results using WeavePop-Shiny, an
 Comment on any issue, contribution, or question on the [Issues page](https://github.com/magwenelab/WeavePop/issues)
 
 ### Citation
-WeavePop: A bioinformatics workflow to explore and analyze genomic variants of eukaryotic populations
-Claudia Zirión-Martínez, Paul M. Magwene
-bioRxiv 2025.08.15.670593; doi: https://doi.org/10.1101/2025.08.15.670593
+Claudia Zirión-Martínez, Paul M Magwene, WeavePop: a bioinformatics workflow to explore and analyze genomic variants of eukaryotic populations, G3 Genes|Genomes|Genetics, Volume 16, Issue 4, April 2026, jkag039, https://doi.org/10.1093/g3journal/jkag039
 
 ### License
 WeavePop is licensed under the [GNU](https://github.com/magwenelab/WeavePop/blob/main/LICENSE) license.
